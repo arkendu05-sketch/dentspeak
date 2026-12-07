@@ -103,6 +103,15 @@ h2, h3, h4 { color:#0F2F35 !important; }
   border-left:5px solid #0E8F7E; border-radius:14px; padding:12px 16px; margin:8px 0 6px;
   color:#1E3B3F; line-height:1.6; }
 
+/* Visit cards with three subheadings */
+.ds-visit { background:#FFFFFF; border:1px solid #E3F1EF; border-radius:16px; padding:14px 18px; margin:10px 0; }
+.ds-visit.now { border:2px solid #0E8F7E; background:#F4FCFA; }
+.ds-visit-h { font-weight:700; font-size:1.08rem; color:#0F2F35; margin-bottom:8px;
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.ds-next { background:#0E7A6C; color:#FFFFFF; border-radius:999px; padding:2px 10px; font-size:0.8rem; font-weight:600; }
+.ds-part { margin: 6px 0 4px; line-height:1.6; color:#1E3B3F; }
+.ds-part-h { font-size:0.82rem; font-weight:700; color:#0E6F62; text-transform:uppercase; letter-spacing:.03em; }
+
 /* Glossary word cards */
 .ds-word { background:#FFFFFF; border:1px solid #E3F1EF; border-radius:12px; padding:10px 14px; margin:6px 0;
   color:#34514F; line-height:1.5; }
@@ -1108,25 +1117,78 @@ def guess_treatment(plan, text):
     return None, found
 
 
-def treatment_script(treat, i, plan):
-    """The English text DentSpeak speaks: every visit, then the next visit in detail.
-    No tooth locations here (ma'am's advice): visits only."""
-    if treat in TREATMENTS:
-        stages = TREATMENTS[treat]  # ma'am's checked wording
-        lines = [f"Your treatment: {PLAIN.get(treat, treat)}. {ABOUT.get(treat, '')} "
-                 f"It usually takes {len(stages)} visits."]
-        for n, (name, today, _why, _nxt) in enumerate(stages, 1):
-            lines.append(f"Visit {n}, {name}: {today}")
-        name, _today, why, nxt = stages[i]
-        lines.append(f"Your next visit is visit {i + 1}, {name}. {why} After that: {nxt}")
+# Subheadings for every visit, as on the paper ma'am checked
+LABELS = ["What will happen today", "Why is this important", "What happens next"]
+WORDS = ["Visit", "Your next visit", "Your treatment"]
+
+
+def plan_visits(treat, plan):
+    """The visits as a list of dicts: name, today, why, next. No tooth locations (ma'am's advice)."""
+    if treat in TREATMENTS:  # ma'am's checked wording
+        return [dict(name=n, today=t, why=w, next=x) for n, t, w, x in TREATMENTS[treat]]
+    out = []
+    for v in (plan or {}).get("visits", []):  # treatment we have no stages for: use the prescription
+        found = find_terms(v, limit=1)
+        out.append(dict(name=v, today=(found[0]["meaning"] + ".") if found else "", why="", next=""))
+    return out
+
+
+@st.cache_resource
+def _saved():
+    """One shared memory for all users: the same text in the same language is
+    translated or spoken only once, so repeat explanations cost no credits."""
+    return {}
+
+
+def translate_many(texts, lang_code):
+    """Translate many short texts at once (in parallel), reusing saved ones."""
+    if lang_code == "en-IN":
+        return list(texts)
+    saved = _saved()
+    todo = [t for t in dict.fromkeys(texts) if t and ("tr", t, lang_code) not in saved]
+    if todo:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            done = list(pool.map(lambda t: fix_words(translate(t, lang_code), lang_code), todo))
+        for t, d in zip(todo, done):
+            saved[("tr", t, lang_code)] = d
+    return [saved.get(("tr", t, lang_code), t) if t else "" for t in texts]
+
+
+def speak_saved(text, lang_code):
+    """Make the voice once and reuse it for the same text."""
+    saved = _saved()
+    key = ("tts", text, lang_code)
+    if key not in saved:
+        saved[key] = speak(text, lang_code)
+    return saved[key]
+
+
+def show_plan_result(res):
+    """Every visit as a card with three subheadings; the next visit is highlighted."""
+    st.markdown(f'<div class="ds-listen-title">{icon("speaker", 26)} Listen</div>', unsafe_allow_html=True)
+    if res.get("audio"):
+        st.audio(res["audio"], format="audio/wav")
     else:
-        visits = (plan or {}).get("visits", [])
-        lines = [f"Your treatment has {len(visits)} visits, as planned by your dentist."]
-        for n, v in enumerate(visits, 1):
-            found = find_terms(v, limit=1)  # add the plain meaning, e.g. "Cementation: fixing the bridge with cement"
-            lines.append(f"Visit {n}, {v}" + (f": {found[0]['meaning']}." if found else "."))
-        lines.append("Ask your dentist which visit is next.")
-    return "\n".join(lines)
+        st.caption("Voice is not available right now. Please read the visits below.")
+    L, W = res["labels"], res["words"]
+    if res.get("intro"):
+        st.markdown(f'<div class="ds-about">{icon("tooth")}<span><b>{html.escape(W[2])}:</b> '
+                    f'{html.escape(res["intro"])}</span></div>', unsafe_allow_html=True)
+    for n, v in enumerate(res["visits"]):
+        is_next = n == res["current"]
+        badge = f'<span class="ds-next">{html.escape(W[1])}</span>' if is_next else ""
+        parts = "".join(
+            f'<div class="ds-part"><div class="ds-part-h">{html.escape(L[k])}</div>'
+            f'<div>{html.escape(v[f])}</div></div>'
+            for k, f in enumerate(["today", "why", "next"]) if v[f])
+        st.markdown(f'<div class="ds-visit{" now" if is_next else ""}">'
+                    f'<div class="ds-visit-h">{html.escape(W[0])} {n + 1}: {html.escape(v["name"])} {badge}</div>'
+                    f'{parts}</div>', unsafe_allow_html=True)
+    show_terms(res.get("terms"))
+    if st.session_state.get("lang") != "English":
+        with st.expander("English version (for doctors to check)"):
+            st.text(res["english"])
 
 
 def start_plan():
@@ -1218,31 +1280,53 @@ def page_plan():
     st.button("Explain my treatment plan", icon=":material/volume_up:", type="primary",
               use_container_width=True, on_click=start_plan)
 
-    # ----- Step 2 of the one click: build the visit explanation, translate, speak -----
+    # ----- Step 2 of the one click: visits with subheadings, translated and spoken -----
     if go_now:
-        english = treatment_script(treat, i, plan)  # built from ma'am's text: needs no AI
-        explanation, audio, problem = english, None, None
+        visits = plan_visits(treat, plan)
+        intro = ABOUT.get(treat, "")
+        code = LANGS[lang]
+        english = "\n\n".join(
+            [f"Your treatment: {intro}"] +
+            [f"Visit {n + 1}: {v['name']}\n" + "\n".join(
+                f"{LABELS[k]}: {v[f]}" for k, f in enumerate(["today", "why", "next"]) if v[f])
+             for n, v in enumerate(visits)])
+        texts = LABELS + WORDS + [intro] + [v[f] for v in visits for f in ("name", "today", "why", "next")]
+        out, audio, problem = texts, None, None
         n = len(step_names) - (2 if lang != "English" else 1)
         try:
             if lang != "English":
                 show_steps(steps, step_names, n)
                 n += 1
-                explanation = fix_words(translate(english, LANGS[lang]), LANGS[lang])
-            show_steps(steps, step_names, n)
-            audio = speak(explanation, LANGS[lang])
+                out = translate_many(texts, code)
         except Exception as e:
             problem = e
+        L, W, intro_t = out[:3], out[3:6], out[6]
+        rest = out[7:]
+        t_visits = [dict(name=rest[4 * k], today=rest[4 * k + 1], why=rest[4 * k + 2], next=rest[4 * k + 3])
+                    for k in range(len(visits))]
+        spoken = " ".join(
+            ([f"{W[2]}: {intro_t}"] if intro_t else []) +
+            [f"{W[0]} {k + 1}: {v['name']}. " + " ".join(
+                f"{L[j]}: {v[f]}" for j, f in enumerate(["today", "why", "next"]) if v[f])
+             for k, v in enumerate(t_visits)])
+        if not problem:
+            try:
+                show_steps(steps, step_names, n)
+                audio = speak_saved(spoken, code)
+            except Exception as e:
+                problem = e
         steps.empty()
         if problem:
             msg = friendly_error(problem)
-            st.warning(("" if msg == shown_error else msg + " ") + "Showing the explanation"
-                       + (" in English." if explanation == english and lang != "English" else "."))
-        st.session_state.plan_result = dict(audio=audio, explanation=explanation, english=english,
-                                            terms=find_terms(english), key=(treat, i, lang))
+            st.warning(("" if msg == shown_error else msg + " ") + "Showing the visits"
+                       + (" in English." if out is texts and lang != "English" else "."))
+        st.session_state.plan_result = dict(audio=audio, intro=intro_t, labels=L, words=W, visits=t_visits,
+                                            current=i, english=english, terms=find_terms(english),
+                                            key=(treat, i, lang))
 
     res = st.session_state.get("plan_result")
-    if res and res.get("key") == (treat, i, lang):
-        show_result(res["audio"], res["explanation"], res["english"], terms=res.get("terms"))
+    if res and res.get("key") == (treat, i, lang) and "labels" in res:
+        show_plan_result(res)
 
     if plan:
         with st.expander("What the app read from the prescription (for doctors to check)"):
