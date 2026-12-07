@@ -790,7 +790,7 @@ if "nav" not in st.session_state:
 
 # Streamlit forgets a box's value when you leave its page. Copying the value
 # into itself every run keeps it, so the report text survives page changes.
-for _k in ("text", "user_name", "lang"):
+for _k in ("text", "user_name", "lang", "treat_choice"):
     if _k in st.session_state:
         st.session_state[_k] = st.session_state[_k]
 
@@ -918,13 +918,13 @@ def page_home():
   <div>
     <div class="ds-hello">Hello {name}</div>
     <h1>Let's take care of your <span class="ds-green">smile</span>, together.</h1>
-    <p>Take a photo of your dental report and hear it explained in your language.</p>
+    <p>Upload a photo of your dental report and hear it explained in your language.</p>
   </div>
   <div class="ds-hero-art">{TOOTH_SVG}</div>
 </div>""", unsafe_allow_html=True)
 
     c1, c2, c3 = st.columns(3)
-    c1.button("Take a photo of your report", icon=":material/photo_camera:", type="primary",
+    c1.button("Upload Photo", icon=":material/upload:", type="primary",
               use_container_width=True, on_click=go, args=("My Reports",))
     c2.button("My treatment plan", icon=":material/event_note:", use_container_width=True,
               on_click=go, args=("My Treatment Plan",))
@@ -971,7 +971,7 @@ def page_home():
 
 def page_reports():
     lang = top_bar()
-    title("My Reports", "Take a photo of your dental report. Then tap Explain to hear it in your language.")
+    title("My Reports", "Upload a photo of your dental report. Then tap Explain to hear it in your language.")
 
     if "text" not in st.session_state:
         st.session_state.text = ""  # start empty: never show a fake report as if it were theirs
@@ -979,10 +979,10 @@ def page_reports():
     has_text = bool(st.session_state.text.strip())
     if not has_text:
         st.markdown(f'<div class="ds-empty">{icon("camera", 44)}<b>No report yet</b>'
-                    'Tap Upload below to take a photo of your report, or choose a photo or PDF.</div>',
+                    'Tap Upload below and choose a photo or PDF of your report.</div>',
                     unsafe_allow_html=True)
 
-    photo = st.file_uploader("Take a photo of your report", type=["png", "jpg", "jpeg", "pdf"])
+    photo = st.file_uploader("Upload Photo of your report (or PDF)", type=["png", "jpg", "jpeg", "pdf"])
 
     if photo and st.button("Read my report", icon=":material/document_scanner:",
                            type="primary" if not has_text else "secondary", use_container_width=True):
@@ -1059,117 +1059,151 @@ def page_reports():
               key="to_plan", on_click=go, args=("My Treatment Plan",))
 
 
+OTHER = "Other (use the visits in my prescription)"
+
+
+def guess_treatment(plan, text):
+    """Pick the treatment from the prescription. Returns (treatment, words_found)."""
+    guess = (plan or {}).get("treatment")
+    found = detect_treatment(text) if text.strip() else []
+    if guess in TREATMENTS:
+        return guess, found
+    for f in found:  # the AI's answer is not one we have stages for: try the keywords
+        if f in TREATMENTS:
+            return f, found
+    if plan and plan.get("visits"):
+        return OTHER, found  # unknown treatment: use the prescription's own visit list
+    return None, found
+
+
+def treatment_script(treat, i, plan):
+    """The English text DentSpeak speaks: every visit, then the next visit in detail.
+    No tooth locations here (ma'am's advice): visits only."""
+    if treat in TREATMENTS:
+        stages = TREATMENTS[treat]  # ma'am's checked wording
+        lines = [f"Your treatment: {PLAIN.get(treat, treat)}. It usually takes {len(stages)} visits."]
+        for n, (name, today, _why, _nxt) in enumerate(stages, 1):
+            lines.append(f"Visit {n}, {name}: {today}")
+        name, _today, why, nxt = stages[i]
+        lines.append(f"Your next visit is visit {i + 1}, {name}. {why} After that: {nxt}")
+    else:
+        visits = (plan or {}).get("visits", [])
+        lines = [f"Your treatment has {len(visits)} visits, as planned by your dentist."]
+        for n, v in enumerate(visits, 1):
+            found = find_terms(v, limit=1)  # add the plain meaning, e.g. "Cementation: fixing the bridge with cement"
+            lines.append(f"Visit {n}, {v}" + (f": {found[0]['meaning']}." if found else "."))
+        lines.append("Ask your dentist which visit is next.")
+    return "\n".join(lines)
+
+
+def start_plan():
+    """Button helper: the next run reads the plan and explains it."""
+    st.session_state.plan_go = True
+
+
 def page_plan():
     lang = top_bar()
     if st.session_state.get("text", "").strip():
         st.button("Back to my report", icon=":material/description:", key="to_report",
                   on_click=go, args=("My Reports",))
-    title("My Treatment Plan", "Your dentist makes the plan. DentSpeak walks you through it, visit by visit.")
+    title("My Treatment Plan",
+          "One tap: DentSpeak reads your prescription and explains every visit, in your language.")
 
-    # ----- Part 1: read the plan from the prescription -----
     text = st.session_state.get("text", "")
-    st.markdown("#### From your prescription")
-    if not text.strip():
-        st.caption("First take a photo of your prescription in My Reports.")
-        st.button("Go to My Reports", icon=":material/photo_camera:", on_click=go, args=("My Reports",))
-    elif st.button("Make my plan from this prescription", icon=":material/auto_awesome:",
-                   use_container_width=True):
-        st.session_state.plan = extract_plan(text)
-        st.session_state.found = detect_treatment(text)
+    has_rx = bool(text.strip())
+    steps = st.empty()  # progress bar for the one-click flow
+    go_now = st.session_state.pop("plan_go", False)
+    step_names = (["Reading your plan"] if has_rx else []) + \
+                 ([] if lang == "English" else ["Translating"]) + ["Making voice"]
+
+    # ----- Step 1 of the one click: read the prescription (only if it changed) -----
+    if go_now and has_rx and st.session_state.get("plan_text") != text:
+        show_steps(steps, step_names, 0)
+        try:
+            st.session_state.plan = extract_plan(text)
+        except Exception as e:
+            st.session_state.plan = None
+            st.error(f"Could not read the plan. ({e})")
+        st.session_state.plan_text = text
+        treat, found = guess_treatment(st.session_state.plan, text)
+        st.session_state.found = found
+        if treat:
+            st.session_state.treat_choice = treat  # pre-select it in the box below
 
     plan = st.session_state.get("plan")
-    if "plan" in st.session_state and not plan:
-        st.error("Could not read the plan. Please check the text in My Reports.")
-    elif plan:
-        options = list(TREATMENTS.keys()) + ["Other"]
-        guess = plan.get("treatment", "Other")
-        if guess not in options:
-            guess = "Other"
-        found = st.session_state.get("found", [])
-        if found and guess not in found:
-            st.warning(f"Not sure: the app read '{guess}' but the text mentions "
-                       f"{', '.join(found)}. Please choose.")
-        treatment = st.selectbox("Confirm treatment", options, index=options.index(guess))
+    if not has_rx:
+        st.info("No prescription yet. Upload it in My Reports, or choose your treatment below.")
+        st.button("Upload Photo", icon=":material/upload:", on_click=go, args=("My Reports",))
 
-        if st.button("Explain my plan", icon=":material/volume_up:", use_container_width=True):
-            lines = [f"Your treatment: {treatment}."]
-            for t in plan.get("teeth", []):
-                name = fdi_name(t)
-                if name:
-                    lines.append(f"Tooth {t} is your {name}.")
-            for n, v in enumerate(plan.get("visits", []), 1):
-                found = find_terms(v, limit=1)  # add the plain meaning, e.g. "Cementation: fixing the bridge with cement"
-                lines.append(f"Visit {n}: {v}" + (f" ({found[0]['meaning'].lower()})." if found else "."))
-            for a in plan.get("advice", []):
-                lines.append(f"Advice: {a}")
-            english = "\n".join(lines)
-            plan_terms = find_terms(english)
-            steps = st.empty()
-            show_steps(steps, ["Translating", "Making voice"], 0)
-            explanation = fix_words(translate(english, LANGS[lang]), LANGS[lang])
-            show_steps(steps, ["Translating", "Making voice"], 1)
-            st.session_state.plan_result = dict(audio=speak(explanation, LANGS[lang]),
-                                                explanation=explanation, english=english,
-                                                terms=plan_terms)
-            steps.empty()
-        if st.session_state.get("plan_result"):
-            show_result(**st.session_state.plan_result)
-
-        with st.expander("What the app read (for doctors to check)"):
-            st.json(plan)
-
-    # ----- Part 2: the visits, shown as a timeline -----
-    st.divider()
-    st.markdown("#### Visit by visit")
-    names_list = list(TREATMENTS.keys())
-    auto = (st.session_state.get("plan") or {}).get("treatment")
-    start = names_list.index(auto) if auto in names_list else 0
-    treat = st.selectbox("Your treatment", names_list, index=start,
+    # ----- Your treatment (filled in automatically; the patient or dentist can change it) -----
+    options = list(TREATMENTS.keys()) + ([OTHER] if plan and plan.get("visits") else [])
+    if st.session_state.get("treat_choice") not in options:
+        st.session_state.treat_choice = options[0]
+    treat = st.selectbox("Your treatment", options, key="treat_choice",
                          format_func=lambda k: PLAIN.get(k, k))
-    stages = TREATMENTS[treat]
+    found = st.session_state.get("found", [])
+    if plan and found and treat not in found and treat != OTHER:
+        st.warning(f"Not sure: your prescription mentions {', '.join(found)}. "
+                   "Please check the treatment above.")
 
-    # Remember which visit is next, separately for each treatment
-    visit_idx = st.session_state.setdefault("visit_idx", {})
-    i = min(visit_idx.get(treat, 0), len(stages) - 1)
+    # ----- The visits, as a timeline (tap your next visit) -----
+    i = 0
+    if treat in TREATMENTS:
+        stages = TREATMENTS[treat]
+        visit_idx = st.session_state.setdefault("visit_idx", {})
+        i = min(visit_idx.get(treat, 0), len(stages) - 1)
 
-    def pick(n):
-        st.session_state.visit_idx[treat] = n
-        st.session_state.pop("visit_result", None)
+        def pick(n):
+            st.session_state.visit_idx[treat] = n
 
-    st.caption("Tap your next visit. Visits before it get a tick.")
-    css = []
-    for n, (stage_name, *_rest) in enumerate(stages):
-        if n < i:
-            ic, css_rule = ":material/check_circle:", "background:#F0FAF8; color:#0E6F62; border-color:#BFE3DD;"
-        elif n == i:
-            ic, css_rule = ":material/radio_button_checked:", "background:#0E7A6C; color:#FFFFFF; border:none; font-weight:600;"
-        else:
-            ic, css_rule = ":material/radio_button_unchecked:", "background:#FFFFFF; color:#5E7774; border:1.5px dashed #D3E3E1;"
-        css.append(f'.st-key-stage_{n} .stButton > button {{ {css_rule} }}')
-        st.button(f"{n + 1}. {stage_name}", key=f"stage_{n}", icon=ic,
-                  use_container_width=True, on_click=pick, args=(n,))
-    st.markdown("<style>" + "\n".join(css) + "</style>", unsafe_allow_html=True)
+        st.caption("Tap your next visit. Visits before it get a tick.")
+        css = []
+        for n, (stage_name, *_rest) in enumerate(stages):
+            if n < i:
+                ic, rule = ":material/check_circle:", "background:#F0FAF8; color:#0E6F62; border-color:#BFE3DD;"
+            elif n == i:
+                ic, rule = ":material/radio_button_checked:", "background:#0E7A6C; color:#FFFFFF; border:none; font-weight:600;"
+            else:
+                ic, rule = ":material/radio_button_unchecked:", "background:#FFFFFF; color:#5E7774; border:1.5px dashed #D3E3E1;"
+            css.append(f'.st-key-stage_{n} .stButton > button {{ {rule} }}')
+            st.button(f"{n + 1}. {stage_name}", key=f"stage_{n}", icon=ic,
+                      use_container_width=True, on_click=pick, args=(n,))
+        st.markdown("<style>" + "\n".join(css) + "</style>", unsafe_allow_html=True)
+        st.session_state.home_treat = PLAIN.get(treat, treat)
+        st.session_state.home_stage = f"{stages[i][0]} (visit {i + 1} of {len(stages)})"
+    else:
+        for n, v in enumerate((plan or {}).get("visits", []), 1):
+            st.markdown(f'<div class="ds-find">Visit {n}: {html.escape(v)}</div>', unsafe_allow_html=True)
 
-    st.session_state.home_treat = PLAIN.get(treat, treat)
-    st.session_state.home_stage = f"{stages[i][0]} (visit {i + 1} of {len(stages)})"
-
+    # ----- The one button -----
     st.write("")
-    if st.button(f"Explain visit {i + 1}: {stages[i][0]}", icon=":material/volume_up:",
-                 type="primary", use_container_width=True):
-        _, today, why, nxt = stages[i]
-        english = f"At this visit: {today}\nWhy it matters: {why}\nWhat comes next: {nxt}"
-        steps = st.empty()
-        show_steps(steps, ["Translating", "Making voice"], 0)
-        explanation = fix_words(translate(english, LANGS[lang]), LANGS[lang])
-        show_steps(steps, ["Translating", "Making voice"], 1)
-        st.session_state.visit_result = dict(audio=speak(explanation, LANGS[lang]),
-                                             explanation=explanation, english=english,
-                                             key=(treat, i))
+    st.button("Explain my treatment plan", icon=":material/volume_up:", type="primary",
+              use_container_width=True, on_click=start_plan)
+
+    # ----- Step 2 of the one click: build the visit explanation, translate, speak -----
+    if go_now:
+        english = treatment_script(treat, i, plan)
+        try:
+            n = len(step_names) - (2 if lang != "English" else 1)
+            if lang != "English":
+                show_steps(steps, step_names, n)
+                n += 1
+            explanation = fix_words(translate(english, LANGS[lang]), LANGS[lang])
+            show_steps(steps, step_names, n)
+            audio = speak(explanation, LANGS[lang])
+            st.session_state.plan_result = dict(audio=audio, explanation=explanation, english=english,
+                                                terms=find_terms(english), key=(treat, i, lang))
+        except Exception as e:
+            st.error(f"Something went wrong. Please try again. ({e})")
         steps.empty()
 
-    res = st.session_state.get("visit_result")
-    if res and res.get("key") == (treat, i):
-        show_result(res["audio"], res["explanation"], res["english"])
+    res = st.session_state.get("plan_result")
+    if res and res.get("key") == (treat, i, lang):
+        show_result(res["audio"], res["explanation"], res["english"], terms=res.get("terms"))
+
+    if plan:
+        with st.expander("What the app read from the prescription (for doctors to check)"):
+            st.json({"treatment": plan.get("treatment"), "visits": plan.get("visits", [])})
 
 
 def page_knowledge():
