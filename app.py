@@ -98,6 +98,11 @@ h2, h3, h4 { color:#0F2F35 !important; }
 .ds-reco-label { display:flex; gap:8px; align-items:center; font-size:0.85rem; font-weight:700;
   color:#0E6F62; text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px; }
 
+/* One-sentence treatment explanation */
+.ds-about { display:flex; gap:10px; align-items:flex-start; background:#FFFFFF; border:1px solid #CFE6E2;
+  border-left:5px solid #0E8F7E; border-radius:14px; padding:12px 16px; margin:8px 0 6px;
+  color:#1E3B3F; line-height:1.6; }
+
 /* Glossary word cards */
 .ds-word { background:#FFFFFF; border:1px solid #E3F1EF; border-radius:12px; padding:10px 14px; margin:6px 0;
   color:#34514F; line-height:1.5; }
@@ -832,6 +837,21 @@ def title(main, sub):
                 unsafe_allow_html=True)
 
 
+def friendly_error(e):
+    """Turn a long technical error into one short sentence for the screen."""
+    msg = str(e).lower()
+    if "insufficient_quota" in msg or "no credits" in msg or "status_code: 402" in msg:
+        return ("DentSpeak has run out of AI credits, so it cannot read or speak right now. "
+                "Please tell the DentSpeak team (the Sarvam account needs a top-up).")
+    if "status_code: 429" in msg or "rate limit" in msg:
+        return "DentSpeak is busy right now. Please wait a minute and try again."
+    if "status_code: 401" in msg or "status_code: 403" in msg:
+        return "DentSpeak cannot connect to its AI service (the access key is not working). Please tell the DentSpeak team."
+    if "timeout" in msg or "timed out" in msg or "connection" in msg:
+        return "The internet connection is slow. Please try again."
+    return "Something went wrong. Please try again."
+
+
 def show_steps(box, steps, current):
     """Draw 'Reading ✓ → Explaining… → Making voice' in a placeholder box.
     Steps before `current` get a tick, the current one is highlighted."""
@@ -891,7 +911,10 @@ def show_result(audio, explanation, english=None, problems=None, terms=None):
     """Show the answer: big Listen player first, then cards, then the main advice."""
     st.markdown(f'<div class="ds-listen-title">{icon("speaker", 26)} Listen</div>',
                 unsafe_allow_html=True)
-    st.audio(audio, format="audio/wav")
+    if audio:
+        st.audio(audio, format="audio/wav")
+    else:
+        st.caption("Voice is not available right now. Please read the explanation below.")
 
     pieces = split_findings(explanation)
     main_advice = pieces[-1] if len(pieces) > 1 else None
@@ -1003,7 +1026,7 @@ def page_reports():
             st.rerun()
         except Exception as e:
             steps.empty()
-            st.error(f"Could not read the file. Please try a clearer photo. ({e})")
+            st.error(friendly_error(e) if "status_code" in str(e) else "Could not read the file. Please try a clearer photo.")
 
     if not has_text:
         st.button("Try with a sample report (demo)", type="tertiary", on_click=use_sample)
@@ -1019,35 +1042,32 @@ def page_reports():
     if st.button("Explain and speak", icon=":material/volume_up:", type="primary", use_container_width=True):
         steps = st.empty()
         names = ["Reading", "Explaining"] + ([] if lang == "English" else ["Translating"]) + ["Making voice"]
+        terms = find_terms(text)  # glossary words found in this report
+        english = explanation = audio = None
+        problems, problem = [], None
         try:
             show_steps(steps, names, 1)
-            terms = find_terms(text)  # glossary words found in this report
             english = explain(label_teeth(text), "English", MODE, glossary_note(terms))
-            if not english:
-                steps.empty()
-                st.error("No explanation came back. Please try again.")
-                return
-            problems = check_details(text, english)
-
-            explanation = english
-            if lang != "English":
-                show_steps(steps, names, 2)
-                explanation = translate(english, LANGS[lang])
-            if not explanation:
-                steps.empty()
-                st.error("No explanation came back. Please try again.")
-                return
-
-            show_steps(steps, names, len(names) - 1)
-            audio = speak(explanation, LANGS[lang])
+            if english:
+                problems = check_details(text, english)
+                explanation = english
+                if lang != "English":
+                    show_steps(steps, names, 2)
+                    explanation = translate(english, LANGS[lang])
+                show_steps(steps, names, len(names) - 1)
+                audio = speak(explanation, LANGS[lang])
         except Exception as e:
-            steps.empty()
-            st.error(f"Something went wrong. Please try again. ({e})")
-            return
+            problem = e  # keep going: show whatever part worked, and the buttons below
         steps.empty()
-        # Keep the answer, so it stays on screen if the page reloads
-        st.session_state.report_result = dict(audio=audio, explanation=explanation,
-                                              english=english, problems=problems, terms=terms)
+        if not english:
+            st.error(friendly_error(problem) if problem else "No explanation came back. Please try again.")
+        else:
+            if problem:  # explaining worked, but translating or the voice failed
+                st.warning(friendly_error(problem) + " Showing the explanation"
+                           + (" in English." if not explanation or explanation == english else "."))
+            # Keep the answer, so it stays on screen if the page reloads
+            st.session_state.report_result = dict(audio=audio, explanation=explanation or english,
+                                                  english=english, problems=problems, terms=terms)
 
     result = st.session_state.get("report_result")
     if result:
@@ -1060,6 +1080,18 @@ def page_reports():
 
 
 OTHER = "Other (use the visits in my prescription)"
+
+# One plain sentence per treatment, for patients (please ask ma'am to check these)
+ABOUT = {
+    "Complete denture": "A complete denture is a full set of false teeth that sits on your gums "
+                        "and replaces all the teeth in one jaw. You take it out to clean it.",
+    "Removable partial denture": "A partial denture is a small set of false teeth that fills a few gaps "
+                                 "and holds on to your own teeth with small clips. You take it out to clean it.",
+    "Implant": "An implant is a small screw placed in your jawbone that works like a tooth root, "
+               "and a new tooth is fixed on top of it.",
+    "Fixed bridge": "A bridge is a false tooth joined to the teeth on both sides of the gap. "
+                    "It is fixed in your mouth, so you do not take it out.",
+}
 
 
 def guess_treatment(plan, text):
@@ -1081,7 +1113,8 @@ def treatment_script(treat, i, plan):
     No tooth locations here (ma'am's advice): visits only."""
     if treat in TREATMENTS:
         stages = TREATMENTS[treat]  # ma'am's checked wording
-        lines = [f"Your treatment: {PLAIN.get(treat, treat)}. It usually takes {len(stages)} visits."]
+        lines = [f"Your treatment: {PLAIN.get(treat, treat)}. {ABOUT.get(treat, '')} "
+                 f"It usually takes {len(stages)} visits."]
         for n, (name, today, _why, _nxt) in enumerate(stages, 1):
             lines.append(f"Visit {n}, {name}: {today}")
         name, _today, why, nxt = stages[i]
@@ -1117,14 +1150,16 @@ def page_plan():
                  ([] if lang == "English" else ["Translating"]) + ["Making voice"]
 
     # ----- Step 1 of the one click: read the prescription (only if it changed) -----
+    shown_error = None  # so the same error message is not shown twice
     if go_now and has_rx and st.session_state.get("plan_text") != text:
         show_steps(steps, step_names, 0)
         try:
             st.session_state.plan = extract_plan(text)
+            st.session_state.plan_text = text  # only remember it if reading worked, so a failure is retried
         except Exception as e:
             st.session_state.plan = None
-            st.error(f"Could not read the plan. ({e})")
-        st.session_state.plan_text = text
+            shown_error = friendly_error(e)
+            st.warning(shown_error + " Choose your treatment below to continue.")
         treat, found = guess_treatment(st.session_state.plan, text)
         st.session_state.found = found
         if treat:
@@ -1141,6 +1176,9 @@ def page_plan():
         st.session_state.treat_choice = options[0]
     treat = st.selectbox("Your treatment", options, key="treat_choice",
                          format_func=lambda k: PLAIN.get(k, k))
+    if treat in ABOUT:
+        st.markdown(f'<div class="ds-about">{icon("bulb")}<span>{ABOUT[treat]}</span></div>',
+                    unsafe_allow_html=True)
     found = st.session_state.get("found", [])
     if plan and found and treat not in found and treat != OTHER:
         st.warning(f"Not sure: your prescription mentions {', '.join(found)}. "
@@ -1182,20 +1220,25 @@ def page_plan():
 
     # ----- Step 2 of the one click: build the visit explanation, translate, speak -----
     if go_now:
-        english = treatment_script(treat, i, plan)
+        english = treatment_script(treat, i, plan)  # built from ma'am's text: needs no AI
+        explanation, audio, problem = english, None, None
+        n = len(step_names) - (2 if lang != "English" else 1)
         try:
-            n = len(step_names) - (2 if lang != "English" else 1)
             if lang != "English":
                 show_steps(steps, step_names, n)
                 n += 1
-            explanation = fix_words(translate(english, LANGS[lang]), LANGS[lang])
+                explanation = fix_words(translate(english, LANGS[lang]), LANGS[lang])
             show_steps(steps, step_names, n)
             audio = speak(explanation, LANGS[lang])
-            st.session_state.plan_result = dict(audio=audio, explanation=explanation, english=english,
-                                                terms=find_terms(english), key=(treat, i, lang))
         except Exception as e:
-            st.error(f"Something went wrong. Please try again. ({e})")
+            problem = e
         steps.empty()
+        if problem:
+            msg = friendly_error(problem)
+            st.warning(("" if msg == shown_error else msg + " ") + "Showing the explanation"
+                       + (" in English." if explanation == english and lang != "English" else "."))
+        st.session_state.plan_result = dict(audio=audio, explanation=explanation, english=english,
+                                            terms=find_terms(english), key=(treat, i, lang))
 
     res = st.session_state.get("plan_result")
     if res and res.get("key") == (treat, i, lang):
