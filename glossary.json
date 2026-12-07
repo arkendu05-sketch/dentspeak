@@ -1,0 +1,1770 @@
+[
+ {
+  "no": 1,
+  "section": "Abbreviations & Short Forms",
+  "term": "Pt",
+  "meaning": "Patient",
+  "ta": "நோயாளி (பேஷன்ட்)",
+  "bn": "রোগী (পেশেন্ট)"
+ },
+ {
+  "no": 2,
+  "section": "Abbreviations & Short Forms",
+  "term": "c/o",
+  "meaning": "Complains of",
+  "ta": "…னு பிரச்சனை சொல்றாங்க",
+  "bn": "…র সমস্যা নিয়ে এসেছেন"
+ },
+ {
+  "no": 3,
+  "section": "Abbreviations & Short Forms",
+  "term": "× (e.g. × 1 yr)",
+  "meaning": "For / since (duration)",
+  "ta": "…ஆ (எ.கா. ஒரு வருஷமா)",
+  "bn": "…ধরে (যেমন: এক বছর ধরে)"
+ },
+ {
+  "no": 4,
+  "section": "Abbreviations & Short Forms",
+  "term": "NAD",
+  "meaning": "No abnormality detected",
+  "ta": "எந்த பிரச்சனையும் இல்ல (நார்மல்)",
+  "bn": "কোনো সমস্যা নেই (নর্মাল)"
+ },
+ {
+  "no": 5,
+  "section": "Abbreviations & Short Forms",
+  "term": "NKDA",
+  "meaning": "No known drug allergies",
+  "ta": "எந்த மருந்துக்கும் அலர்ஜி இல்ல",
+  "bn": "কোনো ওষুধে অ্যালার্জি নেই"
+ },
+ {
+  "no": 6,
+  "section": "Abbreviations & Short Forms",
+  "term": "HTN",
+  "meaning": "Hypertension (high blood pressure)",
+  "ta": "பிரஷர் (உயர் ரத்த அழுத்தம்)",
+  "bn": "প্রেশার (হাই ব্লাড প্রেশার)"
+ },
+ {
+  "no": 7,
+  "section": "Abbreviations & Short Forms",
+  "term": "BP",
+  "meaning": "Blood pressure",
+  "ta": "பிரஷர் (ரத்த அழுத்தம்)",
+  "bn": "প্রেশার (রক্তচাপ)"
+ },
+ {
+  "no": 8,
+  "section": "Abbreviations & Short Forms",
+  "term": "mmHg",
+  "meaning": "Unit for measuring blood pressure",
+  "ta": "பிரஷர் அளக்குற யூனிட்",
+  "bn": "প্রেশার মাপার একক"
+ },
+ {
+  "no": 9,
+  "section": "Abbreviations & Short Forms",
+  "term": "Tab.",
+  "meaning": "Tablet",
+  "ta": "மாத்திரை",
+  "bn": "ট্যাবলেট (বড়ি)"
+ },
+ {
+  "no": 10,
+  "section": "Abbreviations & Short Forms",
+  "term": "OD",
+  "meaning": "Once daily",
+  "ta": "தினமும் ஒரு வேளை",
+  "bn": "দিনে একবার"
+ },
+ {
+  "no": 11,
+  "section": "Abbreviations & Short Forms",
+  "term": "TMJ",
+  "meaning": "Temporomandibular joint (jaw joint)",
+  "ta": "தாடை மூட்டு",
+  "bn": "চোয়ালের জোড়া"
+ },
+ {
+  "no": 12,
+  "section": "Abbreviations & Short Forms",
+  "term": "OH",
+  "meaning": "Oral hygiene (how clean the mouth is)",
+  "ta": "வாய் சுத்தம்",
+  "bn": "মুখের পরিষ্কার-পরিচ্ছন্নতা"
+ },
+ {
+  "no": 13,
+  "section": "Abbreviations & Short Forms",
+  "term": "OHI",
+  "meaning": "Oral hygiene instructions",
+  "ta": "வாயை எப்படி சுத்தமா வச்சுக்கணும்னு அறிவுரை",
+  "bn": "মুখ কীভাবে পরিষ্কার রাখবেন তার নিয়ম"
+ },
+ {
+  "no": 14,
+  "section": "Abbreviations & Short Forms",
+  "term": "OJ",
+  "meaning": "Overjet – how far upper front teeth stick out ahead of lower teeth",
+  "ta": "மேல் முன் பல் கீழ் பல்லை விட முன்னாடி நீட்டியிருக்கிற அளவு",
+  "bn": "ওপরের সামনের দাঁত নিচের দাঁতের থেকে কতটা সামনে বেরিয়ে আছে"
+ },
+ {
+  "no": 15,
+  "section": "Abbreviations & Short Forms",
+  "term": "OB",
+  "meaning": "Overbite – how much upper front teeth cover lower teeth vertically",
+  "ta": "மேல் முன் பல் கீழ் பல்லை மூடுற அளவு",
+  "bn": "ওপরের সামনের দাঁত নিচের দাঁতকে কতটা ঢেকে রাখে"
+ },
+ {
+  "no": 16,
+  "section": "Abbreviations & Short Forms",
+  "term": "M-D",
+  "meaning": "Mesio-distal – width of the gap along the arch",
+  "ta": "பல் இல்லாத இடைவெளியோட அகலம்",
+  "bn": "দাঁত না থাকা ফাঁকটা কতটা চওড়া"
+ },
+ {
+  "no": 17,
+  "section": "Abbreviations & Short Forms",
+  "term": "IOPA",
+  "meaning": "Intraoral periapical X-ray (small X-ray of a few teeth)",
+  "ta": "சின்ன பல் எக்ஸ்-ரே",
+  "bn": "দাঁতের ছোট এক্স-রে"
+ },
+ {
+  "no": 18,
+  "section": "Abbreviations & Short Forms",
+  "term": "OPG",
+  "meaning": "Orthopantomogram (full-mouth panoramic X-ray)",
+  "ta": "முழு வாய் எக்ஸ்-ரே",
+  "bn": "পুরো মুখের এক্স-রে"
+ },
+ {
+  "no": 19,
+  "section": "Abbreviations & Short Forms",
+  "term": "PA",
+  "meaning": "Periapical – around the root tip",
+  "ta": "வேர் நுனி பகுதி",
+  "bn": "দাঁতের শিকড়ের ডগার জায়গা"
+ },
+ {
+  "no": 20,
+  "section": "Abbreviations & Short Forms",
+  "term": "EPT",
+  "meaning": "Electric pulp test (checks if the tooth nerve is alive)",
+  "ta": "பல் நரம்பு உயிரோட இருக்கான்னு பாக்குற கரண்ட் டெஸ்ட்",
+  "bn": "দাঁতের নার্ভ বেঁচে আছে কিনা দেখার কারেন্ট টেস্ট"
+ },
+ {
+  "no": 21,
+  "section": "Abbreviations & Short Forms",
+  "term": "CBC",
+  "meaning": "Complete blood count",
+  "ta": "முழு ரத்த பரிசோதனை (CBC டெஸ்ட்)",
+  "bn": "রক্তের পুরো পরীক্ষা (CBC টেস্ট)"
+ },
+ {
+  "no": 22,
+  "section": "Abbreviations & Short Forms",
+  "term": "FBS",
+  "meaning": "Fasting blood sugar",
+  "ta": "வெறும் வயித்துல சுகர் டெஸ்ட்",
+  "bn": "খালি পেটে সুগার টেস্ট"
+ },
+ {
+  "no": 23,
+  "section": "Abbreviations & Short Forms",
+  "term": "WNL",
+  "meaning": "Within normal limits",
+  "ta": "நார்மல் அளவுல இருக்கு",
+  "bn": "নর্মাল সীমার মধ্যে আছে"
+ },
+ {
+  "no": 24,
+  "section": "Abbreviations & Short Forms",
+  "term": "PPD",
+  "meaning": "Probing pocket depth (depth of gum pocket)",
+  "ta": "ஈறுக்கும் பல்லுக்கும் நடுவுல இருக்கிற பையோட ஆழம்",
+  "bn": "দাঁত আর মাড়ির মাঝের পকেট কতটা গভীর"
+ },
+ {
+  "no": 25,
+  "section": "Abbreviations & Short Forms",
+  "term": "Gr II",
+  "meaning": "Grade II (here: moderate tooth mobility)",
+  "ta": "கிரேடு 2 – மிதமான பல் ஆட்டம்",
+  "bn": "গ্রেড ২ – দাঁত মাঝারি নড়ছে"
+ },
+ {
+  "no": 26,
+  "section": "Abbreviations & Short Forms",
+  "term": "FPD",
+  "meaning": "Fixed partial denture (fixed bridge)",
+  "ta": "நிரந்தர செயற்கை பல் (பிரிட்ஜ்)",
+  "bn": "স্থায়ী নকল দাঁত (ব্রিজ)"
+ },
+ {
+  "no": 27,
+  "section": "Abbreviations & Short Forms",
+  "term": "RPD",
+  "meaning": "Removable partial denture",
+  "ta": "கழட்டி மாட்டுற செயற்கை பல் (செட் பல்)",
+  "bn": "খোলা-পরা যায় এমন নকল দাঁত (বাঁধানো দাঁত)"
+ },
+ {
+  "no": 28,
+  "section": "Abbreviations & Short Forms",
+  "term": "PFM",
+  "meaning": "Porcelain-fused-to-metal",
+  "ta": "மெட்டல் மேல பீங்கான் (செராமிக்) கேப்",
+  "bn": "মেটালের ওপর পোর্সেলিন (সেরামিক) ক্যাপ"
+ },
+ {
+  "no": 29,
+  "section": "Abbreviations & Short Forms",
+  "term": "LA",
+  "meaning": "Local anaesthesia",
+  "ta": "மரத்துப்போக போடுற ஊசி",
+  "bn": "অবশ করার ইনজেকশন"
+ },
+ {
+  "no": 30,
+  "section": "Abbreviations & Short Forms",
+  "term": "adr",
+  "meaning": "Adrenaline",
+  "ta": "அட்ரினலின்",
+  "bn": "অ্যাড্রিনালিন"
+ },
+ {
+  "no": 31,
+  "section": "Abbreviations & Short Forms",
+  "term": "GIC",
+  "meaning": "Glass ionomer cement",
+  "ta": "பல் ஒட்டுற சிமெண்ட் (GIC)",
+  "bn": "দাঁত লাগানোর সিমেন্ট (GIC)"
+ },
+ {
+  "no": 32,
+  "section": "Abbreviations & Short Forms",
+  "term": "MDP",
+  "meaning": "A bonding chemical in adhesive cements that sticks well to metal and tooth",
+  "ta": "மெட்டல், பல் ரெண்டுலயும் நல்லா ஒட்டுற கெமிக்கல்",
+  "bn": "মেটাল আর দাঁত দুটোতেই ভালো আটকায় এমন কেমিক্যাল"
+ },
+ {
+  "no": 33,
+  "section": "Abbreviations & Short Forms",
+  "term": "Ni-Cr",
+  "meaning": "Nickel-chromium (metal alloy)",
+  "ta": "நிக்கல்-குரோமியம் மெட்டல்",
+  "bn": "নিকেল-ক্রোমিয়াম মেটাল"
+ },
+ {
+  "no": 34,
+  "section": "Abbreviations & Short Forms",
+  "term": "MDS",
+  "meaning": "Master of Dental Surgery",
+  "ta": "பல் மருத்துவ மேற்படிப்பு (MDS டாக்டர்)",
+  "bn": "দাঁতের ডাক্তারির উচ্চশিক্ষা (MDS ডাক্তার)"
+ },
+ {
+  "no": 35,
+  "section": "Abbreviations & Short Forms",
+  "term": "w.r.t.",
+  "meaning": "With respect to",
+  "ta": "…சம்பந்தமா",
+  "bn": "…এর ব্যাপারে"
+ },
+ {
+  "no": 36,
+  "section": "Abbreviations & Short Forms",
+  "term": "b/w",
+  "meaning": "Between",
+  "ta": "நடுவுல",
+  "bn": "মাঝখানে"
+ },
+ {
+  "no": 37,
+  "section": "Abbreviations & Short Forms",
+  "term": "V1, V2 … V6",
+  "meaning": "Visit 1, Visit 2 … Visit 6",
+  "ta": "முதல் விசிட், ரெண்டாவது விசிட் … ஆறாவது விசிட்",
+  "bn": "প্রথম ভিজিট, দ্বিতীয় ভিজিট … ষষ্ঠ ভিজিট"
+ },
+ {
+  "no": 38,
+  "section": "Abbreviations & Short Forms",
+  "term": "FDI numbering",
+  "meaning": "Two-digit tooth numbering system (first digit = quadrant, second = tooth)",
+  "ta": "பல் நம்பர் முறை (ரெண்டு இலக்க நம்பர்)",
+  "bn": "দাঁতের নম্বর দেওয়ার নিয়ম (দুই অঙ্কের নম্বর)"
+ },
+ {
+  "no": 39,
+  "section": "Abbreviations & Short Forms",
+  "term": "VITA A1 / A2",
+  "meaning": "Tooth shade codes from the VITA shade guide",
+  "ta": "பல் கலர் கோடு",
+  "bn": "দাঁতের রঙের কোড"
+ },
+ {
+  "no": 40,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Tooth 11",
+  "meaning": "Upper right central incisor (front tooth)",
+  "ta": "மேல் வலது முன் பல்",
+  "bn": "ওপরের ডান দিকের সামনের দাঁত"
+ },
+ {
+  "no": 41,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Tooth 12",
+  "meaning": "Upper right lateral incisor",
+  "ta": "மேல் வலது பக்கத்து முன் பல்",
+  "bn": "ওপরের ডান দিকের পাশের সামনের দাঁত"
+ },
+ {
+  "no": 42,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Tooth 13",
+  "meaning": "Upper right canine",
+  "ta": "மேல் வலது கோரைப் பல்",
+  "bn": "ওপরের ডান দিকের ছুঁচলো দাঁত (শ্বদন্ত)"
+ },
+ {
+  "no": 43,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Tooth 21",
+  "meaning": "Upper left central incisor (front tooth)",
+  "ta": "மேல் இடது முன் பல்",
+  "bn": "ওপরের বাঁ দিকের সামনের দাঁত"
+ },
+ {
+  "no": 44,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Tooth 22",
+  "meaning": "Upper left lateral incisor",
+  "ta": "மேல் இடது பக்கத்து முன் பல்",
+  "bn": "ওপরের বাঁ দিকের পাশের সামনের দাঁত"
+ },
+ {
+  "no": 45,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Tooth 23",
+  "meaning": "Upper left canine",
+  "ta": "மேல் இடது கோரைப் பல்",
+  "bn": "ওপরের বাঁ দিকের ছুঁচলো দাঁত (শ্বদন্ত)"
+ },
+ {
+  "no": 46,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Maxillary arch",
+  "meaning": "Upper jaw row of teeth",
+  "ta": "மேல் தாடை பல் வரிசை",
+  "bn": "ওপরের চোয়ালের দাঁতের সারি"
+ },
+ {
+  "no": 47,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Maxillary anteriors",
+  "meaning": "Upper front teeth",
+  "ta": "மேல் முன் பற்கள்",
+  "bn": "ওপরের সামনের দাঁতগুলো"
+ },
+ {
+  "no": 48,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Front teeth",
+  "meaning": "Incisors and canines",
+  "ta": "முன் பற்கள்",
+  "bn": "সামনের দাঁত"
+ },
+ {
+  "no": 49,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Enamel",
+  "meaning": "Hard outer layer of the tooth",
+  "ta": "பல்லோட மேல் கடினமான லேயர் (எனாமல்)",
+  "bn": "দাঁতের ওপরের শক্ত আস্তরণ (এনামেল)"
+ },
+ {
+  "no": 50,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Pulp",
+  "meaning": "Nerve and blood supply inside the tooth",
+  "ta": "பல் நரம்பு",
+  "bn": "দাঁতের ভেতরের নার্ভ"
+ },
+ {
+  "no": 51,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Root",
+  "meaning": "Part of the tooth inside the bone",
+  "ta": "பல் வேர்",
+  "bn": "দাঁতের গোড়া (শিকড়)"
+ },
+ {
+  "no": 52,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Palatal",
+  "meaning": "Tongue side of the upper teeth",
+  "ta": "மேல் பல்லோட உள் பக்கம் (நாக்கு பக்கம்)",
+  "bn": "ওপরের দাঁতের ভেতরের দিক (জিভের দিক)"
+ },
+ {
+  "no": 53,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Palate",
+  "meaning": "Roof of the mouth",
+  "ta": "அண்ணம் (வாயோட மேல் கூரை)",
+  "bn": "তালু (মুখের ছাদ)"
+ },
+ {
+  "no": 54,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Palatal mucosa",
+  "meaning": "Soft lining of the roof of the mouth",
+  "ta": "அண்ணத்தோட மென்மையான தோல்",
+  "bn": "তালুর নরম চামড়া"
+ },
+ {
+  "no": 55,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Cingulum",
+  "meaning": "Small bulge on the back (tongue side) of front teeth",
+  "ta": "முன் பல்லோட பின்பக்கம் இருக்கிற சின்ன மேடு",
+  "bn": "সামনের দাঁতের পেছনের দিকের ছোট উঁচু জায়গা"
+ },
+ {
+  "no": 56,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Proximal",
+  "meaning": "Side surfaces of teeth that face each other",
+  "ta": "பக்கத்து பல்லை பாக்குற பக்கம்",
+  "bn": "পাশের দাঁতের দিকে মুখ করা অংশ"
+ },
+ {
+  "no": 57,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Gingiva",
+  "meaning": "Gums",
+  "ta": "ஈறு",
+  "bn": "মাড়ি"
+ },
+ {
+  "no": 58,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Periodontium",
+  "meaning": "Supporting tissues of a tooth (gum, bone, ligament)",
+  "ta": "பல்லை தாங்குற ஈறு, எலும்பு",
+  "bn": "দাঁত ধরে রাখা মাড়ি আর হাড়"
+ },
+ {
+  "no": 59,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Crestal bone",
+  "meaning": "Top edge of the bone holding the tooth",
+  "ta": "பல்லை பிடிச்சிருக்கிற எலும்போட மேல் ஓரம்",
+  "bn": "দাঁত ধরে রাখা হাড়ের ওপরের কিনারা"
+ },
+ {
+  "no": 60,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Ridge",
+  "meaning": "Healed gum-and-bone area where a tooth was lost",
+  "ta": "பல் போன இடத்துல ஆறின ஈறு மேடு",
+  "bn": "দাঁত পড়ে যাওয়া জায়গায় শুকিয়ে যাওয়া মাড়ির উঁচু অংশ"
+ },
+ {
+  "no": 61,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Mentalis",
+  "meaning": "Chin muscle",
+  "ta": "முகவாய் (தாடை) தசை",
+  "bn": "থুতনির পেশি"
+ },
+ {
+  "no": 62,
+  "section": "Teeth & Mouth Anatomy",
+  "term": "Lips",
+  "meaning": "Lips",
+  "ta": "உதடு",
+  "bn": "ঠোঁট"
+ },
+ {
+  "no": 63,
+  "section": "Examination Words & Findings",
+  "term": "Chief complaint",
+  "meaning": "Main problem the patient came for",
+  "ta": "முக்கிய பிரச்சனை",
+  "bn": "প্রধান সমস্যা"
+ },
+ {
+  "no": 64,
+  "section": "Examination Words & Findings",
+  "term": "Medical history",
+  "meaning": "Past and present general health",
+  "ta": "முன்னாடி / இப்போ இருக்கிற உடம்பு பிரச்சனைகள்",
+  "bn": "আগের বা এখনকার শরীরের অসুখ"
+ },
+ {
+  "no": 65,
+  "section": "Examination Words & Findings",
+  "term": "Dental history",
+  "meaning": "Past dental problems and treatments",
+  "ta": "முன்னாடி பண்ண பல் ட்ரீட்மெண்ட், பல் பிரச்சனைகள்",
+  "bn": "আগের দাঁতের সমস্যা আর চিকিৎসা"
+ },
+ {
+  "no": 66,
+  "section": "Examination Words & Findings",
+  "term": "Extraoral exam",
+  "meaning": "Examination outside the mouth (face, jaw, lips)",
+  "ta": "வாய்க்கு வெளியே பரிசோதனை",
+  "bn": "মুখের বাইরের পরীক্ষা"
+ },
+ {
+  "no": 67,
+  "section": "Examination Words & Findings",
+  "term": "Intraoral exam",
+  "meaning": "Examination inside the mouth",
+  "ta": "வாய்க்கு உள்ளே பரிசோதனை",
+  "bn": "মুখের ভেতরের পরীক্ষা"
+ },
+ {
+  "no": 68,
+  "section": "Examination Words & Findings",
+  "term": "Trauma",
+  "meaning": "Injury",
+  "ta": "அடி / காயம்",
+  "bn": "চোট / আঘাত"
+ },
+ {
+  "no": 69,
+  "section": "Examination Words & Findings",
+  "term": "Avulsed",
+  "meaning": "Tooth knocked completely out of its socket",
+  "ta": "பல் முழுசா வெளியே விழுந்துடுச்சு",
+  "bn": "দাঁত পুরো খুলে বেরিয়ে গেছে"
+ },
+ {
+  "no": 70,
+  "section": "Examination Words & Findings",
+  "term": "Re-implanted",
+  "meaning": "Knocked-out tooth placed back in its socket",
+  "ta": "விழுந்த பல்லை திரும்ப அதே இடத்துல வச்சது",
+  "bn": "পড়ে যাওয়া দাঁত আবার একই জায়গায় বসানো"
+ },
+ {
+  "no": 71,
+  "section": "Examination Words & Findings",
+  "term": "Missing tooth",
+  "meaning": "Tooth not present",
+  "ta": "பல் இல்ல",
+  "bn": "দাঁত নেই"
+ },
+ {
+  "no": 72,
+  "section": "Examination Words & Findings",
+  "term": "Straight profile",
+  "meaning": "Face looks straight from the side",
+  "ta": "பக்கவாட்டுல பாத்தா முகம் நேரா இருக்கு",
+  "bn": "পাশ থেকে দেখলে মুখ সোজা"
+ },
+ {
+  "no": 73,
+  "section": "Examination Words & Findings",
+  "term": "Convex profile",
+  "meaning": "Face looks forward-curved from the side (jaws/teeth push forward)",
+  "ta": "பக்கவாட்டுல பாத்தா முகம் முன்னாடி தள்ளி இருக்கு",
+  "bn": "পাশ থেকে দেখলে মুখ সামনের দিকে ঠেলে বেরোনো"
+ },
+ {
+  "no": 74,
+  "section": "Examination Words & Findings",
+  "term": "Competent lips",
+  "meaning": "Lips close easily at rest",
+  "ta": "உதடு ஈஸியா மூடுது",
+  "bn": "ঠোঁট সহজে বন্ধ হয়"
+ },
+ {
+  "no": 75,
+  "section": "Examination Words & Findings",
+  "term": "Incompetent lips",
+  "meaning": "Lips cannot close without effort",
+  "ta": "உதடு சரியா மூட முடியல",
+  "bn": "ঠোঁট ঠিকমতো বন্ধ হয় না"
+ },
+ {
+  "no": 76,
+  "section": "Examination Words & Findings",
+  "term": "Mentalis strain",
+  "meaning": "Chin muscle tightens to close the lips",
+  "ta": "உதடு மூட முகவாய் தசை இறுகுது",
+  "bn": "ঠোঁট বন্ধ করতে থুতনির পেশিতে টান পড়ে"
+ },
+ {
+  "no": 77,
+  "section": "Examination Words & Findings",
+  "term": "Smile line (low)",
+  "meaning": "How much tooth and gum show on smiling (low = little gum shows)",
+  "ta": "சிரிக்கும் போது ஈறு அதிகம் தெரியல",
+  "bn": "হাসলে মাড়ি বেশি দেখা যায় না"
+ },
+ {
+  "no": 78,
+  "section": "Examination Words & Findings",
+  "term": "Sound tooth",
+  "meaning": "Healthy, undamaged tooth",
+  "ta": "நல்ல ஆரோக்கியமான பல்",
+  "bn": "ভালো সুস্থ দাঁত"
+ },
+ {
+  "no": 79,
+  "section": "Examination Words & Findings",
+  "term": "Caries-free",
+  "meaning": "No tooth decay",
+  "ta": "சொத்தை இல்ல",
+  "bn": "দাঁতে পোকা (ক্যাভিটি) নেই"
+ },
+ {
+  "no": 80,
+  "section": "Examination Words & Findings",
+  "term": "Vital (+ve)",
+  "meaning": "Tooth nerve is alive (test positive)",
+  "ta": "பல் நரம்பு உயிரோட இருக்கு",
+  "bn": "দাঁতের নার্ভ বেঁচে আছে"
+ },
+ {
+  "no": 81,
+  "section": "Examination Words & Findings",
+  "term": "Mobility",
+  "meaning": "Tooth looseness",
+  "ta": "பல் ஆட்டம்",
+  "bn": "দাঁত নড়া"
+ },
+ {
+  "no": 82,
+  "section": "Examination Words & Findings",
+  "term": "Firm",
+  "meaning": "Not loose",
+  "ta": "ஆடல, உறுதியா இருக்கு",
+  "bn": "নড়ছে না, শক্ত আছে"
+ },
+ {
+  "no": 83,
+  "section": "Examination Words & Findings",
+  "term": "Parafunctional habits",
+  "meaning": "Harmful habits like grinding or clenching",
+  "ta": "பல் கடிக்குறது, நறநறன்னு அரைக்குறது மாதிரி பழக்கம்",
+  "bn": "দাঁত কিড়মিড় করা, দাঁত চেপে রাখার অভ্যাস"
+ },
+ {
+  "no": 84,
+  "section": "Examination Words & Findings",
+  "term": "Palatal clearance",
+  "meaning": "Enough space behind upper teeth when biting",
+  "ta": "கடிக்கும் போது மேல் பல்லுக்கு பின்னாடி போதுமான இடம்",
+  "bn": "কামড়ালে ওপরের দাঁতের পেছনে যথেষ্ট জায়গা"
+ },
+ {
+  "no": 85,
+  "section": "Examination Words & Findings",
+  "term": "Gingival recession",
+  "meaning": "Gums pulled back, exposing root",
+  "ta": "ஈறு இறங்கி வேர் தெரியுது",
+  "bn": "মাড়ি নেমে গিয়ে দাঁতের গোড়া বেরিয়ে পড়েছে"
+ },
+ {
+  "no": 86,
+  "section": "Examination Words & Findings",
+  "term": "Generalised spacing",
+  "meaning": "Gaps between many teeth",
+  "ta": "நிறைய பல்லுக்கு நடுவுல இடைவெளி",
+  "bn": "অনেক দাঁতের মাঝে ফাঁক"
+ },
+ {
+  "no": 87,
+  "section": "Examination Words & Findings",
+  "term": "Midline diastema",
+  "meaning": "Gap between the two upper front teeth",
+  "ta": "மேல் ரெண்டு முன் பல்லுக்கு நடுவுல இடைவெளி",
+  "bn": "ওপরের সামনের দুটো দাঁতের মাঝে ফাঁক"
+ },
+ {
+  "no": 88,
+  "section": "Examination Words & Findings",
+  "term": "Forwardly placed / flared",
+  "meaning": "Teeth pushed forward",
+  "ta": "பல் முன்னாடி தள்ளி இருக்கு (தூக்குப் பல்)",
+  "bn": "দাঁত সামনে ঠেলে বেরিয়ে আছে (উঁচু দাঁত)"
+ },
+ {
+  "no": 89,
+  "section": "Examination Words & Findings",
+  "term": "Pathological migration",
+  "meaning": "Teeth drifting out of place due to gum disease",
+  "ta": "ஈறு நோயால பல் இடம் நகருது",
+  "bn": "মাড়ির রোগে দাঁত জায়গা থেকে সরে যাচ্ছে"
+ },
+ {
+  "no": 90,
+  "section": "Examination Words & Findings",
+  "term": "Unaesthetic",
+  "meaning": "Does not look good",
+  "ta": "பாக்க நல்லா இல்ல",
+  "bn": "দেখতে ভালো লাগছে না"
+ },
+ {
+  "no": 91,
+  "section": "Examination Words & Findings",
+  "term": "Seibert Class I",
+  "meaning": "Ridge lost width but height is normal",
+  "ta": "ஈறு மேடு அகலம் குறைஞ்சிருக்கு, உயரம் சரியா இருக்கு",
+  "bn": "মাড়ির উঁচু অংশ চওড়ায় কমেছে, উচ্চতা ঠিক আছে"
+ },
+ {
+  "no": 92,
+  "section": "Examination Words & Findings",
+  "term": "Well-healed",
+  "meaning": "Healed fully",
+  "ta": "நல்லா ஆறிடுச்சு",
+  "bn": "ভালোভাবে শুকিয়ে গেছে"
+ },
+ {
+  "no": 93,
+  "section": "Examination Words & Findings",
+  "term": "PA pathology",
+  "meaning": "Disease or infection at the root tip",
+  "ta": "வேர் நுனியில இன்ஃபெக்ஷன் / பிரச்சனை",
+  "bn": "দাঁতের গোড়ার ডগায় ইনফেকশন / সমস্যা"
+ },
+ {
+  "no": 94,
+  "section": "Examination Words & Findings",
+  "term": "Adequate crestal bone",
+  "meaning": "Enough bone around the teeth",
+  "ta": "பல்லை சுத்தி போதுமான எலும்பு இருக்கு",
+  "bn": "দাঁতের চারপাশে যথেষ্ট হাড় আছে"
+ },
+ {
+  "no": 95,
+  "section": "Examination Words & Findings",
+  "term": "Horizontal bone loss",
+  "meaning": "Even, flat loss of bone around teeth",
+  "ta": "பல்லை சுத்தி எலும்பு சமமா கரைஞ்சு போச்சு",
+  "bn": "দাঁতের চারপাশের হাড় সমানভাবে ক্ষয়ে গেছে"
+ },
+ {
+  "no": 96,
+  "section": "Examination Words & Findings",
+  "term": ">2/3rd root length",
+  "meaning": "More than two-thirds of root support lost",
+  "ta": "வேரோட மூணுல ரெண்டு பங்குக்கு மேல எலும்பு போயிடுச்சு",
+  "bn": "গোড়ার তিন ভাগের দুই ভাগের বেশি হাড় চলে গেছে"
+ },
+ {
+  "no": 97,
+  "section": "Examination Words & Findings",
+  "term": "Healthy periodontium",
+  "meaning": "Gums and bone around tooth are healthy",
+  "ta": "ஈறும் எலும்பும் நல்லா இருக்கு",
+  "bn": "মাড়ি আর হাড় দুটোই ভালো আছে"
+ },
+ {
+  "no": 98,
+  "section": "Diagnosis & Prognosis",
+  "term": "Diagnosis",
+  "meaning": "Name of the problem found",
+  "ta": "என்ன பிரச்சனைன்னு கண்டுபிடிச்சது (நோய் கண்டறிதல்)",
+  "bn": "রোগ নির্ণয় (কী সমস্যা সেটা ধরা)"
+ },
+ {
+  "no": 99,
+  "section": "Diagnosis & Prognosis",
+  "term": "Partially edentulous",
+  "meaning": "Some teeth missing",
+  "ta": "சில பற்கள் இல்ல",
+  "bn": "কয়েকটা দাঁত নেই"
+ },
+ {
+  "no": 100,
+  "section": "Diagnosis & Prognosis",
+  "term": "Edentulous span",
+  "meaning": "Gap where teeth are missing",
+  "ta": "பல் இல்லாத இடைவெளி",
+  "bn": "দাঁত না থাকা ফাঁক"
+ },
+ {
+  "no": 101,
+  "section": "Diagnosis & Prognosis",
+  "term": "Kennedy Class III",
+  "meaning": "Missing-teeth gap with natural teeth on both sides",
+  "ta": "ரெண்டு பக்கமும் சொந்த பல் இருக்கிற பல் இல்லாத இடைவெளி",
+  "bn": "দুই পাশেই নিজের দাঁত আছে এমন দাঁতহীন ফাঁক"
+ },
+ {
+  "no": 102,
+  "section": "Diagnosis & Prognosis",
+  "term": "Periodontitis",
+  "meaning": "Gum disease that destroys bone around teeth",
+  "ta": "ஈறு நோய் (பல்லை சுத்தி எலும்பு கரையுது)",
+  "bn": "মাড়ির রোগ (দাঁতের চারপাশের হাড় ক্ষয়ে যায়)"
+ },
+ {
+  "no": 103,
+  "section": "Diagnosis & Prognosis",
+  "term": "Stage III",
+  "meaning": "Severe gum disease stage",
+  "ta": "தீவிரமான நிலை",
+  "bn": "গুরুতর অবস্থা"
+ },
+ {
+  "no": 104,
+  "section": "Diagnosis & Prognosis",
+  "term": "Grade B",
+  "meaning": "Moderate speed of disease progress",
+  "ta": "மிதமான வேகத்துல பரவுது",
+  "bn": "মাঝারি গতিতে বাড়ছে"
+ },
+ {
+  "no": 105,
+  "section": "Diagnosis & Prognosis",
+  "term": "Prognosis",
+  "meaning": "Expected outcome of a tooth or treatment",
+  "ta": "ட்ரீட்மெண்ட்டுக்கு அப்புறம் எப்படி இருக்கும்னு எதிர்பார்ப்பு",
+  "bn": "চিকিৎসার পরে কেমন থাকবে তার আন্দাজ"
+ },
+ {
+  "no": 106,
+  "section": "Diagnosis & Prognosis",
+  "term": "Hopeless prognosis",
+  "meaning": "Tooth cannot be saved",
+  "ta": "இந்த பல்லை காப்பாத்த முடியாது",
+  "bn": "এই দাঁত আর বাঁচানো যাবে না"
+ },
+ {
+  "no": 107,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Prosthesis",
+  "meaning": "Artificial replacement for missing teeth",
+  "ta": "செயற்கை பல்",
+  "bn": "নকল দাঁত"
+ },
+ {
+  "no": 108,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Treatment options",
+  "meaning": "Different ways to treat the problem",
+  "ta": "ட்ரீட்மெண்ட் வழிகள்",
+  "bn": "চিকিৎসার উপায়গুলো"
+ },
+ {
+  "no": 109,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Implant",
+  "meaning": "Titanium screw placed in bone to replace a root",
+  "ta": "இம்ப்ளாண்ட் (எலும்புல வைக்கிற டைட்டானியம் ஸ்க்ரூ)",
+  "bn": "ইমপ্ল্যান্ট (হাড়ে বসানো টাইটেনিয়ামের স্ক্রু)"
+ },
+ {
+  "no": 110,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Implant-supported FPD",
+  "meaning": "Fixed bridge held by implants",
+  "ta": "இம்ப்ளாண்ட் மேல நிக்கிற நிரந்தர பிரிட்ஜ்",
+  "bn": "ইমপ্ল্যান্টের ওপর বসানো স্থায়ী ব্রিজ"
+ },
+ {
+  "no": 111,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Conventional FPD",
+  "meaning": "Bridge made by cutting adjacent teeth for crowns",
+  "ta": "பக்கத்து பல்லை தேய்ச்சு கேப் போட்டு வைக்கிற பிரிட்ஜ்",
+  "bn": "পাশের দাঁত ঘষে ক্যাপ পরিয়ে বসানো ব্রিজ"
+ },
+ {
+  "no": 112,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Resin-bonded FPD",
+  "meaning": "Bridge glued to the back of neighbouring teeth with little cutting",
+  "ta": "பக்கத்து பல்லோட பின்பக்கம் ஒட்டுற பிரிட்ஜ் (கொஞ்சம்தான் தேய்க்கணும்)",
+  "bn": "পাশের দাঁতের পেছনে আটকানো ব্রিজ (সামান্যই ঘষতে হয়)"
+ },
+ {
+  "no": 113,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Maryland bridge",
+  "meaning": "Common name for a resin-bonded bridge",
+  "ta": "மேரிலாண்ட் பிரிட்ஜ் (ஒட்டுற பிரிட்ஜ்)",
+  "bn": "মেরিল্যান্ড ব্রিজ (আটকানো ব্রিজ)"
+ },
+ {
+  "no": 114,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Metal-ceramic",
+  "meaning": "Metal base covered with tooth-coloured porcelain",
+  "ta": "மெட்டல் மேல பல் கலர் பீங்கான்",
+  "bn": "মেটালের ওপর দাঁতের রঙের পোর্সেলিন"
+ },
+ {
+  "no": 115,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Abutment",
+  "meaning": "Tooth that supports the bridge",
+  "ta": "பிரிட்ஜை தாங்குற பல்",
+  "bn": "ব্রিজ ধরে রাখা দাঁত"
+ },
+ {
+  "no": 116,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Pontic",
+  "meaning": "Artificial (false) tooth in a bridge",
+  "ta": "பொய்ப் பல் (பிரிட்ஜ்ல இருக்கிற செயற்கை பல்)",
+  "bn": "নকল দাঁত (ব্রিজের মধ্যে থাকা দাঁত)"
+ },
+ {
+  "no": 117,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Oversized pontics",
+  "meaning": "False teeth that look too big",
+  "ta": "பெரிசா தெரியுற பொய்ப் பல்",
+  "bn": "বড় দেখায় এমন নকল দাঁত"
+ },
+ {
+  "no": 118,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Palatal wings",
+  "meaning": "Thin metal plates bonded to the back of support teeth",
+  "ta": "பக்கத்து பல்லோட பின்பக்கம் ஒட்டுற மெல்லிய மெட்டல் தகடு",
+  "bn": "পাশের দাঁতের পেছনে আটকানো পাতলা মেটালের পাত"
+ },
+ {
+  "no": 119,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Connector",
+  "meaning": "Part joining the false tooth to the support tooth",
+  "ta": "பொய்ப் பல்லையும் தாங்குற பல்லையும் இணைக்கிற பகுதி",
+  "bn": "নকল দাঁত আর ধরে রাখা দাঁতকে জোড়ার অংশ"
+ },
+ {
+  "no": 120,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Palatal loop connectors",
+  "meaning": "Metal loops behind teeth that join pontics and keep natural gaps",
+  "ta": "பல்லுக்கு பின்னாடி இணைக்கிற மெட்டல் வளையம் (இடைவெளியை அப்படியே வைக்கும்)",
+  "bn": "দাঁতের পেছনে জোড়া দেওয়া মেটালের লুপ (ফাঁকগুলো যেমন আছে তেমন রাখে)"
+ },
+ {
+  "no": 121,
+  "section": "Prosthesis & Treatment Options",
+  "term": "3-unit / 6-unit bridge",
+  "meaning": "Bridge with 3 or 6 tooth units in total",
+  "ta": "3 பல் / 6 பல் பிரிட்ஜ்",
+  "bn": "৩ দাঁতের / ৬ দাঁতের ব্রিজ"
+ },
+ {
+  "no": 122,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Interim / immediate acrylic RPD",
+  "meaning": "Temporary removable plastic denture given right after extraction",
+  "ta": "பல் எடுத்ததும் உடனே போடுற தற்காலிக கழட்டி மாட்டுற பல்",
+  "bn": "দাঁত তোলার সঙ্গে সঙ্গে পরানো অস্থায়ী খোলা-পরা দাঁত"
+ },
+ {
+  "no": 123,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Provisional crowns",
+  "meaning": "Temporary caps",
+  "ta": "தற்காலிக கேப்",
+  "bn": "অস্থায়ী ক্যাপ"
+ },
+ {
+  "no": 124,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Temporary",
+  "meaning": "Short-term replacement",
+  "ta": "தற்காலிகம் (டெம்பரரி)",
+  "bn": "অস্থায়ী (টেম্পোরারি)"
+ },
+ {
+  "no": 125,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Deferred",
+  "meaning": "Postponed",
+  "ta": "இப்போ வேண்டாம், அப்புறம் பண்ணலாம்",
+  "bn": "এখন না, পরে করা হবে"
+ },
+ {
+  "no": 126,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Skeletal growth",
+  "meaning": "Jaw and bone growth still happening (in young patients)",
+  "ta": "எலும்பு வளர்ச்சி இன்னும் முடியல",
+  "bn": "হাড়ের বৃদ্ধি এখনো শেষ হয়নি"
+ },
+ {
+  "no": 127,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Fixed replacement",
+  "meaning": "Replacement that cannot be removed by patient",
+  "ta": "கழட்ட முடியாத நிரந்தர பல்",
+  "bn": "খোলা যায় না এমন স্থায়ী দাঁত"
+ },
+ {
+  "no": 128,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Consent",
+  "meaning": "Patient’s agreement after options are explained",
+  "ta": "சம்மதம்",
+  "bn": "সম্মতি"
+ },
+ {
+  "no": 129,
+  "section": "Prosthesis & Treatment Options",
+  "term": "Estimated cost",
+  "meaning": "Approximate treatment fee",
+  "ta": "தோராயமான செலவு",
+  "bn": "আনুমানিক খরচ"
+ },
+ {
+  "no": 130,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Oral prophylaxis",
+  "meaning": "Professional cleaning of teeth",
+  "ta": "பல் கிளீனிங்",
+  "bn": "দাঁত পরিষ্কার (স্কেলিং / ক্লিনিং)"
+ },
+ {
+  "no": 131,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Diagnostic impressions",
+  "meaning": "Moulds of teeth for planning",
+  "ta": "பிளான் பண்ண எடுக்குற பல் அச்சு",
+  "bn": "পরিকল্পনার জন্য দাঁতের ছাঁচ"
+ },
+ {
+  "no": 132,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Study casts",
+  "meaning": "Plaster models of teeth",
+  "ta": "பல் மாடல் (பிளாஸ்டர்)",
+  "bn": "দাঁতের প্লাস্টারের মডেল"
+ },
+ {
+  "no": 133,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Occlusal analysis",
+  "meaning": "Checking how teeth bite together",
+  "ta": "பல் எப்படி கடிக்குதுன்னு செக் பண்றது",
+  "bn": "দাঁত কীভাবে কামড়ায় সেটা দেখা"
+ },
+ {
+  "no": 134,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Diagnostic wax-up",
+  "meaning": "Wax model of the final result for planning",
+  "ta": "ரிசல்ட் எப்படி இருக்கும்னு மெழுகுல செய்யுற மாடல்",
+  "bn": "ফল কেমন হবে তা মোমে বানানো মডেল"
+ },
+ {
+  "no": 135,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Shade selection",
+  "meaning": "Matching the colour of new teeth",
+  "ta": "பல் கலர் மேட்ச் பண்றது",
+  "bn": "দাঁতের রং মেলানো"
+ },
+ {
+  "no": 136,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Alginate impression",
+  "meaning": "Mould taken with alginate material",
+  "ta": "அல்ஜினேட் வச்சு பல் அச்சு எடுக்குறது",
+  "bn": "অ্যালজিনেট দিয়ে দাঁতের ছাঁচ নেওয়া"
+ },
+ {
+  "no": 137,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Extraction",
+  "meaning": "Removing a tooth",
+  "ta": "பல் எடுக்குறது (பல் பிடுங்குறது)",
+  "bn": "দাঁত তোলা"
+ },
+ {
+  "no": 138,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Healing period",
+  "meaning": "Time for the gum to heal",
+  "ta": "ஆறுறதுக்கான நேரம்",
+  "bn": "শুকোনোর সময়"
+ },
+ {
+  "no": 139,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Tooth preparation (prep)",
+  "meaning": "Shaping a tooth to fit a crown or bridge",
+  "ta": "கேப் / பிரிட்ஜுக்காக பல்லை தேய்ச்சு ஷேப் பண்றது",
+  "bn": "ক্যাপ / ব্রিজের জন্য দাঁত ঘষে আকার দেওয়া"
+ },
+ {
+  "no": 140,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Minimal / enamel-only prep",
+  "meaning": "Very light shaping, only in enamel",
+  "ta": "மேல் லேயர்ல மட்டும் லேசா தேய்க்குறது",
+  "bn": "শুধু ওপরের স্তরে হালকা ঘষা"
+ },
+ {
+  "no": 141,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Cingulum rests",
+  "meaning": "Small seats cut on the cingulum to support the bridge",
+  "ta": "பிரிட்ஜ் உக்கார முன் பல்லோட பின்பக்கம் சின்ன இடம் பண்றது",
+  "bn": "ব্রিজ বসার জন্য সামনের দাঁতের পেছনে ছোট জায়গা করা"
+ },
+ {
+  "no": 142,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Proximal grooves",
+  "meaning": "Small grooves on side surfaces for grip",
+  "ta": "பிடிப்புக்காக பல்லோட பக்கவாட்டுல சின்ன கோடு",
+  "bn": "ধরে রাখার জন্য দাঁতের পাশে ছোট খাঁজ"
+ },
+ {
+  "no": 143,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Gingival retraction",
+  "meaning": "Pushing gum back slightly to record tooth edges",
+  "ta": "பல் ஓரம் தெரிய ஈறை லேசா தள்ளுறது",
+  "bn": "দাঁতের কিনারা দেখতে মাড়ি একটু সরিয়ে রাখা"
+ },
+ {
+  "no": 144,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Polyvinyl siloxane impression",
+  "meaning": "Accurate rubber-like mould",
+  "ta": "ரப்பர் மாதிரி மெட்டீரியல்ல துல்லியமான அச்சு",
+  "bn": "রবারের মতো জিনিস দিয়ে নিখুঁত ছাঁচ"
+ },
+ {
+  "no": 145,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Addition silicone putty-wash impression",
+  "meaning": "Two-step accurate mould (thick putty + thin wash)",
+  "ta": "ரெண்டு ஸ்டெப்ல துல்லியமான அச்சு (கெட்டி புட்டி + லேசான வாஷ்)",
+  "bn": "দুই ধাপে নিখুঁত ছাঁচ (ঘন পুটি + পাতলা ওয়াশ)"
+ },
+ {
+  "no": 146,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Framework try-in",
+  "meaning": "Fitting the metal frame in the mouth to check",
+  "ta": "மெட்டல் ஃப்ரேம் வாயில வச்சு சரியா இருக்கான்னு பாக்குறது",
+  "bn": "মেটালের ফ্রেম মুখে বসিয়ে ঠিক আছে কিনা দেখা"
+ },
+ {
+  "no": 147,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Metal coping try-in",
+  "meaning": "Fitting the metal cap of crowns to check",
+  "ta": "மெட்டல் கேப் வச்சு ஃபிட் பாக்குறது",
+  "bn": "মেটালের ক্যাপ বসিয়ে মাপ দেখা"
+ },
+ {
+  "no": 148,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Wing seating",
+  "meaning": "Checking metal wings sit properly",
+  "ta": "மெட்டல் தகடு சரியா உக்காருதான்னு பாக்குறது",
+  "bn": "মেটালের পাত ঠিকমতো বসছে কিনা দেখা"
+ },
+ {
+  "no": 149,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Loop clearance",
+  "meaning": "Checking space (~1 mm) between loop and gum",
+  "ta": "வளையத்துக்கும் ஈறுக்கும் நடுவுல இடம் இருக்கான்னு (சுமார் 1 mm) பாக்குறது",
+  "bn": "লুপ আর মাড়ির মাঝে জায়গা (প্রায় ১ মিমি) আছে কিনা দেখা"
+ },
+ {
+  "no": 150,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Bisque trial",
+  "meaning": "Try-in of porcelain bridge before final glaze",
+  "ta": "ஃபைனல் பாலிஷுக்கு முன்னாடி பீங்கான் பிரிட்ஜ் ட்ரையல்",
+  "bn": "শেষ পালিশের আগে পোর্সেলিন ব্রিজের ট্রায়াল"
+ },
+ {
+  "no": 151,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Esthetics",
+  "meaning": "Appearance",
+  "ta": "அழகு / தோற்றம்",
+  "bn": "সৌন্দর্য / দেখতে কেমন"
+ },
+ {
+  "no": 152,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Phonetics",
+  "meaning": "Speech check",
+  "ta": "பேச்சு சரியா வருதான்னு பாக்குறது",
+  "bn": "কথা ঠিকমতো বলা যাচ্ছে কিনা দেখা"
+ },
+ {
+  "no": 153,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Occlusion",
+  "meaning": "How upper and lower teeth meet",
+  "ta": "மேல், கீழ் பல் சேர்ற விதம் (கடி)",
+  "bn": "ওপর-নিচের দাঁত কীভাবে মেলে (কামড়)"
+ },
+ {
+  "no": 154,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Occlusal clearance",
+  "meaning": "Space for the bite",
+  "ta": "கடிக்க போதுமான இடம்",
+  "bn": "কামড়ানোর জন্য যথেষ্ট জায়গা"
+ },
+ {
+  "no": 155,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Bonding",
+  "meaning": "Attaching with adhesive",
+  "ta": "ஒட்டுறது",
+  "bn": "আটকানো"
+ },
+ {
+  "no": 156,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Rubber dam",
+  "meaning": "Rubber sheet that keeps teeth dry",
+  "ta": "பல் காய்ஞ்சு இருக்க போடுற ரப்பர் ஷீட்",
+  "bn": "দাঁত শুকনো রাখতে রবারের শিট"
+ },
+ {
+  "no": 157,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Acid etch",
+  "meaning": "Applying acid to roughen enamel for bonding",
+  "ta": "ஒட்டுறதுக்கு முன்னாடி பல் மேல ஆசிட் ஜெல் போடுறது",
+  "bn": "আটকানোর আগে দাঁতে অ্যাসিড জেল লাগানো"
+ },
+ {
+  "no": 158,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Sandblasting",
+  "meaning": "Roughening metal with fine particles for better grip",
+  "ta": "பிடிப்புக்காக மெட்டலை பொடி அடிச்சு சொரசொரப்பாக்குறது",
+  "bn": "ভালো আটকানোর জন্য মেটালে গুঁড়ো ছুড়ে খসখসে করা"
+ },
+ {
+  "no": 159,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Adhesive resin cement",
+  "meaning": "Strong glue for bonding",
+  "ta": "ஸ்ட்ராங்கா ஒட்டுற சிமெண்ட்",
+  "bn": "শক্ত করে আটকানোর সিমেন্ট"
+ },
+ {
+  "no": 160,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Cementation",
+  "meaning": "Fixing the bridge with cement",
+  "ta": "பிரிட்ஜை சிமெண்ட் வச்சு ஃபிக்ஸ் பண்றது",
+  "bn": "ব্রিজ সিমেন্ট দিয়ে লাগিয়ে দেওয়া"
+ },
+ {
+  "no": 161,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Excess removal",
+  "meaning": "Cleaning extra cement",
+  "ta": "அதிகமா இருக்கிற சிமெண்ட்டை சுத்தம் பண்றது",
+  "bn": "বাড়তি সিমেন্ট পরিষ্কার করা"
+ },
+ {
+  "no": 162,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Occlusal check in protrusive",
+  "meaning": "Checking bite when lower jaw moves forward",
+  "ta": "கீழ் தாடையை முன்னாடி நகர்த்தும் போது கடி செக் பண்றது",
+  "bn": "নিচের চোয়াল সামনে আনলে কামড় ঠিক আছে কিনা দেখা"
+ },
+ {
+  "no": 163,
+  "section": "Clinical Procedures (from the reports)",
+  "term": "Occlusal adjustment",
+  "meaning": "Fine-tuning the bite",
+  "ta": "கடியை சரி பண்றது",
+  "bn": "কামড় ঠিক করা"
+ },
+ {
+  "no": 164,
+  "section": "Materials & Medicines",
+  "term": "37% phosphoric acid",
+  "meaning": "Etching gel",
+  "ta": "பல் ஒட்டுறதுக்கு முன்னாடி போடுற ஆசிட் ஜெல்",
+  "bn": "দাঁত আটকানোর আগে লাগানো অ্যাসিড জেল"
+ },
+ {
+  "no": 165,
+  "section": "Materials & Medicines",
+  "term": "MDP-based resin cement",
+  "meaning": "Adhesive cement for resin-bonded bridges",
+  "ta": "ஒட்டுற பிரிட்ஜுக்கான ஸ்பெஷல் சிமெண்ட்",
+  "bn": "আটকানো ব্রিজের জন্য বিশেষ সিমেন্ট"
+ },
+ {
+  "no": 166,
+  "section": "Materials & Medicines",
+  "term": "Type I GIC",
+  "meaning": "Glass ionomer luting cement",
+  "ta": "கேப் / பிரிட்ஜ் ஒட்டுற சிமெண்ட்",
+  "bn": "ক্যাপ / ব্রিজ লাগানোর সিমেন্ট"
+ },
+ {
+  "no": 167,
+  "section": "Materials & Medicines",
+  "term": "2% lignocaine with 1:80,000 adrenaline",
+  "meaning": "Local anaesthetic injection",
+  "ta": "மரத்துப்போக போடுற ஊசி மருந்து",
+  "bn": "অবশ করার ইনজেকশনের ওষুধ"
+ },
+ {
+  "no": 168,
+  "section": "Materials & Medicines",
+  "term": "Alginate",
+  "meaning": "Impression material",
+  "ta": "அச்சு எடுக்குற பவுடர் மெட்டீரியல்",
+  "bn": "ছাঁচ নেওয়ার পাউডার জাতীয় জিনিস"
+ },
+ {
+  "no": 169,
+  "section": "Materials & Medicines",
+  "term": "Polyvinyl siloxane / addition silicone",
+  "meaning": "Rubber-based impression material",
+  "ta": "ரப்பர் மாதிரி அச்சு மெட்டீரியல்",
+  "bn": "রবারের মতো ছাঁচের জিনিস"
+ },
+ {
+  "no": 170,
+  "section": "Materials & Medicines",
+  "term": "Acrylic",
+  "meaning": "Plastic used for temporary dentures",
+  "ta": "தற்காலிக பல் செய்யுற பிளாஸ்டிக்",
+  "bn": "অস্থায়ী দাঁত বানানোর প্লাস্টিক"
+ },
+ {
+  "no": 171,
+  "section": "Materials & Medicines",
+  "term": "Porcelain",
+  "meaning": "Tooth-coloured ceramic",
+  "ta": "பல் கலர் பீங்கான்",
+  "bn": "দাঁতের রঙের পোর্সেলিন"
+ },
+ {
+  "no": 172,
+  "section": "Materials & Medicines",
+  "term": "Ni-Cr alloy",
+  "meaning": "Metal used in bridge framework",
+  "ta": "பிரிட்ஜ் ஃப்ரேம் செய்யுற மெட்டல்",
+  "bn": "ব্রিজের ফ্রেম বানানোর মেটাল"
+ },
+ {
+  "no": 173,
+  "section": "Materials & Medicines",
+  "term": "Amlodipine",
+  "meaning": "Blood pressure medicine",
+  "ta": "பிரஷர் மாத்திரை",
+  "bn": "প্রেশারের ওষুধ"
+ },
+ {
+  "no": 174,
+  "section": "Materials & Medicines",
+  "term": "VITA shade guide",
+  "meaning": "Colour-matching tool",
+  "ta": "பல் கலர் பாக்குற சார்ட்",
+  "bn": "দাঁতের রং মেলানোর চার্ট"
+ },
+ {
+  "no": 175,
+  "section": "Post-operative & Home Care",
+  "term": "Post-operative instructions",
+  "meaning": "Care after treatment",
+  "ta": "ட்ரீட்மெண்ட்டுக்கு அப்புறம் கவனிக்க வேண்டியது",
+  "bn": "চিকিৎসার পরে কী কী মেনে চলতে হবে"
+ },
+ {
+  "no": 176,
+  "section": "Post-operative & Home Care",
+  "term": "Hard foods",
+  "meaning": "Nuts, bones, sugarcane, apples, corn (bhutta)",
+  "ta": "கடினமான சாப்பாடு (கொட்டை, எலும்பு, கரும்பு, ஆப்பிள், சோளம்)",
+  "bn": "শক্ত খাবার (বাদাম, হাড়, আখ, আপেল, ভুট্টা)"
+ },
+ {
+  "no": 177,
+  "section": "Post-operative & Home Care",
+  "term": "Floss threader",
+  "meaning": "Tool to pass floss under a bridge",
+  "ta": "பிரிட்ஜுக்கு கீழ நூல் விட உதவுற கருவி",
+  "bn": "ব্রিজের নিচে সুতো ঢোকানোর জিনিস"
+ },
+ {
+  "no": 178,
+  "section": "Post-operative & Home Care",
+  "term": "Superfloss",
+  "meaning": "Thick floss for cleaning under bridges",
+  "ta": "பிரிட்ஜுக்கு கீழ சுத்தம் பண்ற தடிமனான நூல்",
+  "bn": "ব্রিজের নিচে পরিষ্কার করার মোটা সুতো"
+ },
+ {
+  "no": 179,
+  "section": "Post-operative & Home Care",
+  "term": "Interdental brush",
+  "meaning": "Small brush for between teeth",
+  "ta": "பல் இடுக்கு சுத்தம் பண்ற சின்ன பிரஷ்",
+  "bn": "দাঁতের ফাঁক পরিষ্কারের ছোট ব্রাশ"
+ },
+ {
+  "no": 180,
+  "section": "Post-operative & Home Care",
+  "term": "Mouthguard",
+  "meaning": "Protective guard for sports",
+  "ta": "விளையாடும் போது போடுற பல் கவசம் (மவுத் கார்டு)",
+  "bn": "খেলার সময় পরার দাঁতের গার্ড (মাউথগার্ড)"
+ },
+ {
+  "no": 181,
+  "section": "Post-operative & Home Care",
+  "term": "Periodontal maintenance",
+  "meaning": "Regular gum care visits",
+  "ta": "ரெகுலர் ஈறு செக்கப்",
+  "bn": "নিয়মিত মাড়ির চেক-আপ"
+ },
+ {
+  "no": 182,
+  "section": "Post-operative & Home Care",
+  "term": "Loose bridge",
+  "meaning": "Bridge coming off",
+  "ta": "பிரிட்ஜ் ஆடுது / கழண்டுடுச்சு",
+  "bn": "ব্রিজ নড়ছে / খুলে গেছে"
+ },
+ {
+  "no": 183,
+  "section": "Post-operative & Home Care",
+  "term": "Food lodgement",
+  "meaning": "Food getting stuck",
+  "ta": "சாப்பாடு மாட்டிக்குது",
+  "bn": "খাবার আটকে যাচ্ছে"
+ },
+ {
+  "no": 184,
+  "section": "Post-operative & Home Care",
+  "term": "Bleeding gums",
+  "meaning": "Gums bleed",
+  "ta": "ஈறுல ரத்தம் வருது",
+  "bn": "মাড়ি থেকে রক্ত পড়ছে"
+ },
+ {
+  "no": 185,
+  "section": "Post-operative & Home Care",
+  "term": "Next review",
+  "meaning": "Next check-up appointment",
+  "ta": "அடுத்த செக்கப்",
+  "bn": "পরের চেক-আপ"
+ },
+ {
+  "no": 186,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Crown",
+  "meaning": "Cap over a tooth",
+  "ta": "கேப் (பல் மூடி)",
+  "bn": "ক্যাপ (দাঁতের টুপি)"
+ },
+ {
+  "no": 187,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Bridge",
+  "meaning": "Fixed replacement joined to neighbouring teeth",
+  "ta": "பிரிட்ஜ் (பக்கத்து பல்லோட இணைச்ச நிரந்தர செயற்கை பல்)",
+  "bn": "ব্রিজ (পাশের দাঁতের সঙ্গে জোড়া স্থায়ী নকল দাঁত)"
+ },
+ {
+  "no": 188,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Retainer (bridge)",
+  "meaning": "Part of the bridge that attaches to the support tooth",
+  "ta": "தாங்குற பல்லோட ஒட்டுற பிரிட்ஜ் பகுதி",
+  "bn": "ধরে রাখা দাঁতে আটকানো ব্রিজের অংশ"
+ },
+ {
+  "no": 189,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Cantilever bridge",
+  "meaning": "Bridge supported on one side only",
+  "ta": "ஒரு பக்கம் மட்டும் தாங்குற பிரிட்ஜ்",
+  "bn": "শুধু এক পাশে ধরে রাখা ব্রিজ"
+ },
+ {
+  "no": 190,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "All-ceramic / zirconia bridge",
+  "meaning": "Metal-free tooth-coloured bridge",
+  "ta": "மெட்டல் இல்லாத பல் கலர் பிரிட்ஜ்",
+  "bn": "মেটাল ছাড়া দাঁতের রঙের ব্রিজ"
+ },
+ {
+  "no": 191,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Temporary bridge",
+  "meaning": "Short-term bridge while the final one is made",
+  "ta": "தற்காலிக பிரிட்ஜ்",
+  "bn": "অস্থায়ী ব্রিজ"
+ },
+ {
+  "no": 192,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Bite registration",
+  "meaning": "Recording how the jaws close",
+  "ta": "கடி அளவு எடுக்குறது",
+  "bn": "কামড়ের মাপ নেওয়া"
+ },
+ {
+  "no": 193,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Facebow transfer",
+  "meaning": "Recording jaw position to the lab model",
+  "ta": "தாடை நிலையை லேப் மாடலுக்கு மாத்துறது",
+  "bn": "চোয়ালের অবস্থান ল্যাবের মডেলে তুলে নেওয়া"
+ },
+ {
+  "no": 194,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Articulator",
+  "meaning": "Device that copies jaw movement",
+  "ta": "தாடை அசைவை காப்பி பண்ற கருவி",
+  "bn": "চোয়ালের নড়াচড়া নকল করার যন্ত্র"
+ },
+ {
+  "no": 195,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Die",
+  "meaning": "Model of a single prepared tooth",
+  "ta": "தேய்ச்ச ஒரு பல்லோட மாடல்",
+  "bn": "ঘষা একটা দাঁতের মডেল"
+ },
+ {
+  "no": 196,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Intraoral scan",
+  "meaning": "Digital impression with a scanner",
+  "ta": "ஸ்கேனர் வச்சு டிஜிட்டல் அச்சு",
+  "bn": "স্ক্যানার দিয়ে ডিজিটাল ছাঁচ"
+ },
+ {
+  "no": 197,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "CAD/CAM",
+  "meaning": "Computer-designed and milled restoration",
+  "ta": "கம்ப்யூட்டர்ல டிசைன் பண்ணி மெஷின்ல செய்யுற பல்",
+  "bn": "কম্পিউটারে ডিজাইন করে মেশিনে বানানো দাঁত"
+ },
+ {
+  "no": 198,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Glazing",
+  "meaning": "Final shine on porcelain",
+  "ta": "பீங்கானுக்கு ஃபைனல் பளபளப்பு",
+  "bn": "পোর্সেলিনে শেষ চকচকে ভাব"
+ },
+ {
+  "no": 199,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Recementation",
+  "meaning": "Re-fixing a loose bridge or crown",
+  "ta": "கழண்ட கேப் / பிரிட்ஜை திரும்ப ஒட்டுறது",
+  "bn": "খুলে যাওয়া ক্যাপ / ব্রিজ আবার লাগানো"
+ },
+ {
+  "no": 200,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Debonding",
+  "meaning": "Bridge coming off its glue",
+  "ta": "பிரிட்ஜ் ஒட்டு விட்டுடுச்சு",
+  "bn": "ব্রিজ আলগা হয়ে খুলে গেছে"
+ },
+ {
+  "no": 201,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "High point / occlusal interference",
+  "meaning": "Spot where bite hits too early",
+  "ta": "கடிக்கும் போது முதல்ல இடிக்குற இடம் (ஹை பாயிண்ட்)",
+  "bn": "কামড়ালে আগে ঠেকে যাওয়া জায়গা (হাই পয়েন্ট)"
+ },
+ {
+  "no": 202,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Osseointegration",
+  "meaning": "Implant fusing with bone",
+  "ta": "இம்ப்ளாண்ட் எலும்போட ஒட்டிக்கிறது",
+  "bn": "ইমপ্ল্যান্ট হাড়ের সঙ্গে জুড়ে যাওয়া"
+ },
+ {
+  "no": 203,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Implant fixture",
+  "meaning": "Screw part of an implant",
+  "ta": "இம்ப்ளாண்டோட ஸ்க்ரூ பகுதி",
+  "bn": "ইমপ্ল্যান্টের স্ক্রু অংশ"
+ },
+ {
+  "no": 204,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Implant abutment",
+  "meaning": "Connector between implant and crown",
+  "ta": "இம்ப்ளாண்டையும் கேப்பையும் இணைக்கிற பகுதி",
+  "bn": "ইমপ্ল্যান্ট আর ক্যাপ জোড়ার অংশ"
+ },
+ {
+  "no": 205,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Bone graft",
+  "meaning": "Adding bone material",
+  "ta": "எலும்பு சேர்க்குறது",
+  "bn": "হাড় যোগ করা"
+ },
+ {
+  "no": 206,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Ridge augmentation",
+  "meaning": "Building up a thin ridge",
+  "ta": "மெல்லிசான ஈறு மேட்டை பெரிசாக்குறது",
+  "bn": "পাতলা মাড়ির উঁচু অংশ মোটা করা"
+ },
+ {
+  "no": 207,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Socket preservation",
+  "meaning": "Filling extraction socket to keep bone",
+  "ta": "பல் எடுத்த குழியை நிரப்பி எலும்பை காப்பாத்துறது",
+  "bn": "দাঁত তোলার গর্ত ভরে হাড় বাঁচানো"
+ },
+ {
+  "no": 208,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Sutures",
+  "meaning": "Stitches",
+  "ta": "தையல்",
+  "bn": "সেলাই"
+ },
+ {
+  "no": 209,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Scaling and root planing",
+  "meaning": "Deep cleaning below the gums",
+  "ta": "ஈறுக்கு கீழ ஆழமா கிளீனிங்",
+  "bn": "মাড়ির নিচে গভীর পরিষ্কার"
+ },
+ {
+  "no": 210,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Flap surgery",
+  "meaning": "Gum surgery to clean deep pockets",
+  "ta": "ஆழமான ஈறு பையை சுத்தம் பண்ற ஈறு ஆப்பரேஷன்",
+  "bn": "গভীর মাড়ির পকেট পরিষ্কারের মাড়ির অপারেশন"
+ },
+ {
+  "no": 211,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Splinting",
+  "meaning": "Joining loose teeth together",
+  "ta": "ஆடுற பல்லை ஒண்ணா சேர்த்து இணைக்கிறது",
+  "bn": "নড়া দাঁতগুলো একসঙ্গে জুড়ে দেওয়া"
+ },
+ {
+  "no": 212,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Orthodontic treatment",
+  "meaning": "Braces to move teeth",
+  "ta": "கிளிப் போடுறது (பிரேஸஸ்)",
+  "bn": "দাঁতে তার / ক্লিপ পরানো (ব্রেসেস)"
+ },
+ {
+  "no": 213,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Root canal treatment",
+  "meaning": "Cleaning and sealing the tooth nerve space",
+  "ta": "ரூட் கேனால் (பல் நரம்பை சுத்தம் பண்ணி அடைக்குறது)",
+  "bn": "রুট ক্যানাল (দাঁতের নার্ভ পরিষ্কার করে বন্ধ করা)"
+ },
+ {
+  "no": 214,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Composite resin",
+  "meaning": "Tooth-coloured filling material",
+  "ta": "பல் கலர் ஃபில்லிங்",
+  "bn": "দাঁতের রঙের ফিলিং"
+ },
+ {
+  "no": 215,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Night guard",
+  "meaning": "Guard worn at night for grinding",
+  "ta": "ராத்திரி பல் அரைக்காம இருக்க போடுற கவசம்",
+  "bn": "রাতে দাঁত কিড়মিড় আটকাতে পরার গার্ড"
+ },
+ {
+  "no": 216,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Antibiotics",
+  "meaning": "Medicines for infection",
+  "ta": "இன்ஃபெக்ஷன் மாத்திரை (ஆன்டிபயாடிக்)",
+  "bn": "ইনফেকশনের ওষুধ (অ্যান্টিবায়োটিক)"
+ },
+ {
+  "no": 217,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Analgesics",
+  "meaning": "Pain-killers",
+  "ta": "வலி மாத்திரை",
+  "bn": "ব্যথার ওষুধ"
+ },
+ {
+  "no": 218,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Sensitivity",
+  "meaning": "Sharp feeling to cold or sweet",
+  "ta": "பல் கூச்சம் (சில்லுன்னோ இனிப்போ பட்டா கூசுது)",
+  "bn": "দাঁত শিরশির করা (ঠান্ডা বা মিষ্টি লাগলে)"
+ },
+ {
+  "no": 219,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Swelling",
+  "meaning": "Puffiness",
+  "ta": "வீக்கம்",
+  "bn": "ফোলা"
+ },
+ {
+  "no": 220,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Pain",
+  "meaning": "Pain",
+  "ta": "வலி",
+  "bn": "ব্যথা"
+ },
+ {
+  "no": 221,
+  "section": "Related Procedure Words (not in the reports, commonly used)",
+  "term": "Follow-up",
+  "meaning": "Return visit to check progress",
+  "ta": "மறுபடி செக்கப்புக்கு வர்றது",
+  "bn": "আবার চেক-আপে আসা"
+ }
+]

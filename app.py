@@ -98,6 +98,13 @@ h2, h3, h4 { color:#0F2F35 !important; }
 .ds-reco-label { display:flex; gap:8px; align-items:center; font-size:0.85rem; font-weight:700;
   color:#0E6F62; text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px; }
 
+/* Glossary word cards */
+.ds-word { background:#FFFFFF; border:1px solid #E3F1EF; border-radius:12px; padding:10px 14px; margin:6px 0;
+  color:#34514F; line-height:1.5; }
+.ds-word b { color:#0F2F35; margin-right:10px; }
+.ds-local { display:inline-block; background:#E4F5F2; color:#0E6F62; border-radius:999px; padding:1px 10px;
+  font-weight:600; font-size:0.95rem; }
+
 /* Step indicator while waiting */
 .ds-steps { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:12px 0; }
 .ds-step { padding:7px 13px; border-radius:999px; font-size:0.9rem; background:#EEF4F3; color:#4A6468; }
@@ -489,19 +496,112 @@ def read_document(photo):
 
 
 # Explain the text simply (Sarvam chat model)
-def explain(text, lang, mode):
+def explain(text, lang, mode, extra=""):
+    """extra: optional added instructions, e.g. plain meanings from the glossary."""
+    messages = [{"role": "system", "content": PROMPTS[mode].format(lang=lang)}]
+    if extra:
+        messages.append({"role": "system", "content": extra})
+    messages.append({"role": "user", "content": f"Document:\n{text}"})
     response = client.chat.completions(
         model="sarvam-105b-conversations",
-        messages=[
-            {"role": "system", "content": PROMPTS[mode].format(lang=lang)},
-            {"role": "user", "content": f"Document:\n{text}"},
-        ],
+        messages=messages,
         temperature=0,
         max_tokens=4000,
     )
     return response.choices[0].message.content
 
 import json
+
+# ---------- Glossary: dental words with plain meanings (glossary.json) ----------
+# Each entry: term, meaning (plain English), ta (Tamil), bn (Bengali), section.
+# To add or fix a word, edit glossary.json. No code change is needed.
+GLOSSARY_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "glossary.json")
+GLOSSARY_LANG = {"Tamil": "ta", "Bengali": "bn"}  # languages the glossary covers
+
+
+@st.cache_data
+def load_glossary():
+    """Read glossary.json once. Returns an empty list if the file is missing."""
+    try:
+        with open(GLOSSARY_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return []
+
+
+def _term_variants(term):
+    """Turn one glossary term into the spellings we search for in a report.
+    'Tooth preparation (prep)' -> 'Tooth preparation', 'prep'
+    'High point / occlusal interference' -> both halves."""
+    if "e.g." in term or "…" in term or re.fullmatch(r"Tooth \d\d", term):
+        return []  # examples and FDI tooth numbers are handled elsewhere
+    variants = set()
+    main = re.sub(r"\s*\([^)]*\)", "", term).strip()   # drop the part in brackets
+    variants.add(main)
+    for inside in re.findall(r"\(([^)]*)\)", term):    # short forms in brackets, like (prep)
+        if re.fullmatch(r"[A-Za-z][A-Za-z\-]{1,10}", inside) and inside.lower() not in {"low", "bridge"}:
+            variants.add(inside)
+    if " / " in main:                                   # 'A / B' -> also 'A' and 'B'
+        for part in main.split(" / "):
+            part = part.strip()
+            if len(part.split()) >= 2 or part.isupper():
+                variants.add(part)
+    return [v for v in variants if len(v) >= 2]
+
+
+def _variant_pattern(v):
+    """Short capital forms (OD, PA, LA) must match exactly; other words ignore case."""
+    exact_case = v.upper() == v or (len(v) <= 4 and any(c.isupper() for c in v))
+    plural = "" if exact_case else r"(?:e?s)?"  # also find "implants", "crowns"
+    pat = r"(?<![A-Za-z0-9])" + re.escape(v).replace(r"\ ", r"\s+") + plural + r"(?![A-Za-z0-9])"
+    return re.compile(pat, 0 if exact_case else re.IGNORECASE)
+
+
+@st.cache_data
+def _glossary_patterns():
+    """Prepare all search patterns once (longest terms first)."""
+    out = []
+    for n, entry in enumerate(load_glossary()):
+        if entry["term"].strip().lower() == entry["meaning"].strip().lower():
+            continue  # e.g. 'Pain = Pain': nothing to explain
+        for v in _term_variants(entry["term"]):
+            out.append((n, v))
+    out.sort(key=lambda x: -len(x[1]))
+    return [(n, v, _variant_pattern(v)) for n, v in out]
+
+
+def find_terms(text, limit=30):
+    """Return the glossary entries that appear in this report, in reading order.
+    A short word inside a longer matched term is skipped
+    (e.g. 'Bridge' inside 'Maryland bridge')."""
+    gloss = load_glossary()
+    taken, hits = [], {}
+    for n, v, pat in _glossary_patterns():
+        for m in pat.finditer(text):
+            s, e = m.span()
+            if any(s >= a and e <= b for a, b in taken):
+                continue
+            taken.append((s, e))
+            hits.setdefault(n, s)
+    order = sorted(hits, key=hits.get)[:limit]
+    return [gloss[n] for n in order]
+
+
+def glossary_note(terms):
+    """Extra instructions for the AI: plain meanings of the terms in this report."""
+    if not terms:
+        return ""
+    lines = [f"- {t['term']} = {t['meaning']}" for t in terms]
+    return ("Plain meanings for words in this report. When a word below "
+            "appears, explain it using this meaning and do not repeat the technical word:\n"
+            + "\n".join(lines))
+
+
+def local_word(entry, lang):
+    """The patient's word for a glossary term in their language ('' if not covered)."""
+    code = GLOSSARY_LANG.get(lang)
+    return entry.get(code, "") if code else ""
+
 
 EXTRACT_PROMPT = """Read this dental treatment plan. Return ONLY valid JSON, nothing else:
 {"treatment": "...",
@@ -774,7 +874,20 @@ def split_findings(text):
     return lines
 
 
-def show_result(audio, explanation, english=None, problems=None):
+def show_terms(terms):
+    """List the dental words found, with plain meaning and the patient's own word."""
+    if not terms:
+        return
+    lang = st.session_state.get("lang")
+    with st.expander(f"Dental words in your report ({len(terms)})"):
+        for t in terms:
+            local = local_word(t, lang)
+            st.markdown(f'<div class="ds-word"><b>{html.escape(t["term"])}</b>'
+                        + (f'<span class="ds-local">{html.escape(local)}</span>' if local else "")
+                        + f'<div>{html.escape(t["meaning"])}</div></div>', unsafe_allow_html=True)
+
+
+def show_result(audio, explanation, english=None, problems=None, terms=None):
     """Show the answer: big Listen player first, then cards, then the main advice."""
     st.markdown(f'<div class="ds-listen-title">{icon("speaker", 26)} Listen</div>',
                 unsafe_allow_html=True)
@@ -788,6 +901,7 @@ def show_result(audio, explanation, english=None, problems=None):
         st.markdown(f'<div class="ds-reco"><div class="ds-reco-label">{icon("flag", 18)} What to do next</div>'
                     f'{bold_locations(main_advice)}</div>', unsafe_allow_html=True)
 
+    show_terms(terms)
     if problems:
         st.warning(f"For your dentist: please check these details: {', '.join(problems)}")
     if english and st.session_state.get("lang") != "English":
@@ -907,7 +1021,8 @@ def page_reports():
         names = ["Reading", "Explaining"] + ([] if lang == "English" else ["Translating"]) + ["Making voice"]
         try:
             show_steps(steps, names, 1)
-            english = explain(label_teeth(text), "English", MODE)
+            terms = find_terms(text)  # glossary words found in this report
+            english = explain(label_teeth(text), "English", MODE, glossary_note(terms))
             if not english:
                 steps.empty()
                 st.error("No explanation came back. Please try again.")
@@ -932,7 +1047,7 @@ def page_reports():
         steps.empty()
         # Keep the answer, so it stays on screen if the page reloads
         st.session_state.report_result = dict(audio=audio, explanation=explanation,
-                                              english=english, problems=problems)
+                                              english=english, problems=problems, terms=terms)
 
     result = st.session_state.get("report_result")
     if result:
@@ -983,16 +1098,19 @@ def page_plan():
                 if name:
                     lines.append(f"Tooth {t} is your {name}.")
             for n, v in enumerate(plan.get("visits", []), 1):
-                lines.append(f"Visit {n}: {v}.")
+                found = find_terms(v, limit=1)  # add the plain meaning, e.g. "Cementation: fixing the bridge with cement"
+                lines.append(f"Visit {n}: {v}" + (f" ({found[0]['meaning'].lower()})." if found else "."))
             for a in plan.get("advice", []):
                 lines.append(f"Advice: {a}")
             english = "\n".join(lines)
+            plan_terms = find_terms(english)
             steps = st.empty()
             show_steps(steps, ["Translating", "Making voice"], 0)
             explanation = fix_words(translate(english, LANGS[lang]), LANGS[lang])
             show_steps(steps, ["Translating", "Making voice"], 1)
             st.session_state.plan_result = dict(audio=speak(explanation, LANGS[lang]),
-                                                explanation=explanation, english=english)
+                                                explanation=explanation, english=english,
+                                                terms=plan_terms)
             steps.empty()
         if st.session_state.get("plan_result"):
             show_result(**st.session_state.plan_result)
@@ -1072,6 +1190,33 @@ def page_knowledge():
                              f'<div class="ds-stat-value">{head}</div>'
                              f'<div class="ds-stat-label">{body}</div></div></div>',
                              unsafe_allow_html=True)
+    st.divider()
+    dental_dictionary()
+
+
+def dental_dictionary():
+    """Searchable list of all glossary words."""
+    gloss = load_glossary()
+    if not gloss:
+        return
+    lang = st.session_state.get("lang")
+    st.markdown("### Dental dictionary")
+    st.caption(f"{len(gloss)} words from dental reports, explained simply."
+               + ("" if lang in GLOSSARY_LANG or lang == "English" else f" Words in {lang} are not added yet."))
+    q = st.text_input("Search a word", placeholder="e.g. bridge, mobility, OPG", key="dict_q")
+    sections = ["All"] + list(dict.fromkeys(g["section"] for g in gloss))
+    sec = st.selectbox("Topic", sections, key="dict_sec")
+    rows = [g for g in gloss if (sec == "All" or g["section"] == sec)
+            and (not q or q.lower() in (g["term"] + " " + g["meaning"] + " "
+                                        + g.get("ta", "") + " " + g.get("bn", "")).lower())]
+    st.caption(f"{len(rows)} found")
+    for t in rows[:40]:
+        local = local_word(t, lang)
+        st.markdown(f'<div class="ds-word"><b>{html.escape(t["term"])}</b>'
+                    + (f'<span class="ds-local">{html.escape(local)}</span>' if local else "")
+                    + f'<div>{html.escape(t["meaning"])}</div></div>', unsafe_allow_html=True)
+    if len(rows) > 40:
+        st.caption("Showing the first 40. Type in the search box to narrow it down.")
 
 
 def page_settings():
