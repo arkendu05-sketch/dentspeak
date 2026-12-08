@@ -218,20 +218,9 @@ def icon(name, size=22, color="#0E7A6C"):
             f'{ICON_PATHS[name]}</svg>')
 
 
-# 1. Simple password gate, so strangers can't use your Sarvam credits
-if "ok" not in st.session_state:
-    st.session_state.ok = False
-
-if not st.session_state.ok:
-    st.title("DentSpeak")
-    pw = st.text_input("Enter access code", type="password")
-    if st.button("Enter", use_container_width=True):
-        if pw == st.secrets["APP_PASSWORD"]:
-            st.session_state.ok = True
-            st.rerun()
-        else:
-            st.error("Wrong code.")
-    st.stop()
+# 1. No password: the app opens straight away.
+#    (The old access-code screen was removed on 8 Dec 2026. To bring it back,
+#    see commit 137f457 in Git history.)
 
 # 2. Connect to Sarvam
 client = SarvamAI(api_subscription_key=st.secrets["SARVAM_API_KEY"])
